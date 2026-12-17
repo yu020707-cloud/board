@@ -87,6 +87,40 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
+    /* 배경 폴백용 일렁이는 그라데이션 */
+    .bg-ambient-fallback {
+      background: linear-gradient(-45deg, #0b1026, #1c1138, #0d243b, #17122b);
+      background-size: 300% 300%;
+      animation: ambientGradientFlow 16s ease infinite;
+    }
+
+    @keyframes ambientGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Pinterest 일렁이는 그라데이션 임베드 전체 화면 배경 스케일링 */
+    .bg-embed-iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 345px;
+      height: 295px;
+      border: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(6.4);
+      transform-origin: center center;
+      filter: blur(8px) saturate(1.25);
+      opacity: 0.78;
+    }
+
+    @media (min-width: 2000px) {
+      .bg-embed-iframe {
+        transform: translate(-50%, -50%) scale(8.8);
+      }
+    }
+
     /* 진행률 바 애니메이션 */
     @keyframes progressFill {
       from { width: 0%; }
@@ -94,10 +128,26 @@
     }
   </style>
 </head>
-<body class="flex flex-col h-screen w-screen overflow-hidden bg-[#07090e] text-slate-100 cursor-default">
+<body class="relative flex flex-col h-screen w-screen overflow-hidden bg-[#07090e] text-slate-100 cursor-default">
+
+  <!-- 페이지 배경: 일렁이는 그라데이션 임베드 레이어 -->
+  <div id="pageBgLayer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none bg-ambient-fallback">
+    <iframe
+      src="https://assets.pinterest.com/ext/embed.html?id=793759503077222265"
+      height="295"
+      width="345"
+      frameborder="0"
+      scrolling="no"
+      class="bg-embed-iframe"
+      title="일렁이는 그라데이션 배경"
+      tabindex="-1"
+    ></iframe>
+    <!-- 포스터 및 텍스트 가독성을 유지하는 은은한 다크 오버레이 -->
+    <div class="absolute inset-0 bg-[#07090e]/45"></div>
+  </div>
 
   <!-- 상단 상태 바 (표시용 화면: 동기화 LED, 전체 게시판 제목, 현재 시간만 표시) -->
-  <header id="topBar" class="h-12 px-6 flex items-center justify-between border-b border-white/10 bg-[#0c101a]/90 backdrop-blur-md shrink-0 z-20">
+  <header id="topBar" class="relative h-12 px-6 flex items-center justify-between border-b border-white/10 bg-[#0c101a]/75 backdrop-blur-md shrink-0 z-20">
     <div class="flex items-center gap-3">
       <div id="syncLed" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#fbbf24]" title="실시간 동기화 상태"></div>
       <h1 id="boardTitleDisplay" class="text-base md:text-lg font-bold tracking-tight text-white">
@@ -111,12 +161,12 @@
     </div>
   </header>
 
-  <!-- 메인 16:9 사이니지 캔버스 영역 (호버 반응 완전 제거) -->
-  <main id="signageCanvas" class="flex-1 w-full h-[calc(100vh-3rem)] p-3 md:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 lg:gap-5 overflow-hidden">
+  <!-- 메인 16:9 사이니지 캔버스 영역 (호버 반응 완전 제거, 배경 클릭 시 편집 모드 진입) -->
+  <main id="signageCanvas" class="relative z-10 flex-1 w-full h-[calc(100vh-3rem)] p-3 md:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 lg:gap-5 overflow-hidden">
     
     <!-- 좌측 메인 영역: 1080x1350 (4:5 비율) 자동 순환 메인 포스터 -->
     <section class="h-full flex items-center justify-center shrink-0">
-      <div id="mainSliderWrapper" class="relative h-full max-h-full aspect-poster rounded-2xl overflow-hidden board-glass shadow-2xl">
+      <div id="mainSliderWrapper" onclick="handleMainPosterClick(event)" class="poster-item-surface relative h-full max-h-full aspect-poster rounded-2xl overflow-hidden board-glass shadow-2xl">
         
         <!-- 슬라이드 이미지 컨테이너 -->
         <div id="mainSlidesContainer" class="relative w-full h-full bg-slate-900">
@@ -382,7 +432,7 @@
       <!-- 모달 하단 푸터 -->
       <div class="px-6 py-3.5 border-t border-white/10 bg-[#141b2b] flex items-center justify-between text-xs text-slate-400 shrink-0">
         <div>
-          💡 팁: 게시판 화면에서 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-white/10">E</kbd> 키를 누르거나 빈 공간을 <strong>더블클릭</strong>하면 편집 창이 열립니다.
+          💡 팁: 포스터가 아닌 <strong>배경 빈 공간</strong>을 클릭하거나 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-white/10">E</kbd> 키를 누르면 편집 창이 열립니다.
         </div>
         <div class="flex items-center gap-2">
           <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold cursor-pointer">
@@ -396,16 +446,25 @@
     </div>
   </div>
 
-  <!-- PIN 인증 모달 (PIN 설정 시에만 표시) -->
+  <!-- PIN 인증 모달 (PIN 설정 시에만 표시, 10초 미입력 시 자동 종료) -->
   <div id="pinModal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-[#121826] border border-white/15 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
-      <div class="flex items-center gap-2.5 text-amber-400">
-        <i data-lucide="lock" class="w-5 h-5"></i>
-        <h3 class="text-base font-bold text-white">관리자 PIN 번호 입력</h3>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-amber-400">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+          <h3 class="text-base font-bold text-white">관리자 PIN 번호 입력</h3>
+        </div>
+        <span id="pinCountdownBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 tabular-nums">
+          10초 후 자동 닫힘
+        </span>
       </div>
       <p class="text-xs text-slate-400">게시판 편집 권한 확인을 위해 설정된 PIN 번호를 입력하세요.</p>
-      <input type="password" id="pinVerifyInput" maxlength="6" placeholder="PIN 번호 입력" onkeydown="if(event.key==='Enter') verifyPinAndOpen()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-center text-lg tracking-widest font-bold text-white focus:outline-none focus:border-indigo-500" />
-      <div class="flex justify-end gap-2 pt-2">
+      <input type="password" id="pinVerifyInput" maxlength="6" placeholder="PIN 번호 입력" oninput="resetPinAutoCloseTimer()" onkeydown="if(event.key==='Enter') verifyPinAndOpen()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-center text-lg tracking-widest font-bold text-white focus:outline-none focus:border-indigo-500" />
+      <!-- 10초 자동 닫힘 진행 바 -->
+      <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+        <div id="pinCountdownBar" class="h-full bg-amber-400 transition-all duration-1000 ease-linear w-full"></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
         <button onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 cursor-pointer">취소</button>
         <button onclick="verifyPinAndOpen()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white cursor-pointer">확인</button>
       </div>
@@ -519,6 +578,7 @@
             id: "m1",
             badge: "SPECIAL LECTURE",
             title: "2026 AI & 미래 기술 혁신 트렌드 특강",
+            linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#1e1b4b", bg2: "#0f172a", accent: "#6366f1",
               badge: "SPECIAL LECTURE",
@@ -534,6 +594,7 @@
             id: "m2",
             badge: "RECRUITMENT",
             title: "2027 상반기 글로벌 인재 채용 설명회",
+            linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#064e3b", bg2: "#090d16", accent: "#10b981",
               badge: "CAREER FAIR",
@@ -549,6 +610,7 @@
             id: "m3",
             badge: "CONTEST 2026",
             title: "창의 융합 디자인 & 해커톤 공모전",
+            linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#4c0519", bg2: "#0f172a", accent: "#f43f5e",
               badge: "OPEN CONTEST",
@@ -563,7 +625,7 @@
         ],
         subPosters: [
           {
-            id: "s1", active: true, badge: "공지", title: "동계 집중 코딩 부트캠프 모집",
+            id: "s1", active: true, badge: "공지", title: "동계 집중 코딩 부트캠프 모집", linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#172554", bg2: "#090d16", accent: "#38bdf8",
               badge: "BOOTCAMP", titleLine1: "동계 집중", titleLine2: "웹·AI 부트캠프",
@@ -572,7 +634,7 @@
             })
           },
           {
-            id: "s2", active: true, badge: "행사", title: "겨울 문화 예술제 & 버스킹",
+            id: "s2", active: true, badge: "행사", title: "겨울 문화 예술제 & 버스킹", linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#3b0764", bg2: "#0f172a", accent: "#c084fc",
               badge: "FESTIVAL", titleLine1: "WINTER NIGHT", titleLine2: "캠퍼스 문화예술제",
@@ -581,7 +643,7 @@
             })
           },
           {
-            id: "s3", active: true, badge: "안내", title: "중앙 도서관 동계 운영시간 안내",
+            id: "s3", active: true, badge: "안내", title: "중앙 도서관 동계 운영시간 안내", linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#1e293b", bg2: "#090b10", accent: "#fbbf24",
               badge: "LIBRARY INFO", titleLine1: "동계 방학 기간", titleLine2: "도서관 운영 안내",
@@ -590,7 +652,7 @@
             })
           },
           {
-            id: "s4", active: true, badge: "모집", title: "글로벌 교환학생 파견 설명회",
+            id: "s4", active: true, badge: "모집", title: "글로벌 교환학생 파견 설명회", linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#042f2e", bg2: "#090d16", accent: "#2dd4bf",
               badge: "GLOBAL", titleLine1: "해외 자매대학", titleLine2: "교환학생 모집 안내",
@@ -599,7 +661,7 @@
             })
           },
           {
-            id: "s5", active: true, badge: "장학", title: "2027-1학기 성적우수·복지 장학금",
+            id: "s5", active: true, badge: "장학", title: "2027-1학기 성적우수·복지 장학금", linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#31102f", bg2: "#0f172a", accent: "#fb7185",
               badge: "SCHOLARSHIP", titleLine1: "2027학년도 1학기", titleLine2: "장학금 신청 공고",
@@ -608,7 +670,7 @@
             })
           },
           {
-            id: "s6", active: true, badge: "특강", title: "데이터 시각화 & BI 실무 워크숍",
+            id: "s6", active: true, badge: "특강", title: "데이터 시각화 & BI 실무 워크숍", linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#1e1b4b", bg2: "#090d16", accent: "#818cf8",
               badge: "WORKSHOP", titleLine1: "데이터 분석", titleLine2: "실무 역량 워크숍",
@@ -632,6 +694,8 @@
 
     let currentSlideIndex = 0;
     let slideTimer = null;
+    let pinAutoCloseInterval = null;
+    let pinRemainingSeconds = 10;
     let db = null;
     let auth = null;
     let currentUser = null;
@@ -952,7 +1016,10 @@
       grid.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
 
       grid.innerHTML = posters.map((item, idx) => `
-        <div class="relative h-full max-h-full max-w-full aspect-poster rounded-xl overflow-hidden board-glass">
+        <div
+          onclick="handleSubPosterClick(event, ${idx})"
+          class="poster-item-surface relative h-full max-h-full max-w-full aspect-poster rounded-xl overflow-hidden board-glass ${item.linkUrl && item.linkUrl.trim() ? "cursor-pointer" : ""}"
+        >
           <img
             src="${item.imageUrl}"
             alt="${escapeHtml(item.title || `포스터 ${idx + 1}`)}"
@@ -960,17 +1027,66 @@
             class="w-full h-full object-cover"
           />
           ${boardState.showSubLabels ? `
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent pt-8 pb-2.5 px-3 flex items-center gap-1.5">
-              ${item.badge ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/90 text-white shrink-0">${escapeHtml(item.badge)}</span>` : ""}
-              <p class="text-xs font-bold text-white truncate">${escapeHtml(item.title || "")}</p>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent pt-10 pb-3 px-3.5 flex items-center gap-2 pointer-events-none">
+              ${item.badge ? `<span class="px-2 py-0.5 rounded text-xs md:text-sm font-extrabold bg-indigo-500/95 text-white shrink-0 shadow">${escapeHtml(item.badge)}</span>` : ""}
+              <p class="text-sm md:text-base font-bold text-white truncate drop-shadow">${escapeHtml(item.title || "")}</p>
             </div>
           ` : ""}
         </div>
       `).join("");
     }
 
+    // 포스터 클릭 시 설정된 URL로 접속 (배경 클릭 편집 진입과 충돌 방지)
+    function normalizeExternalUrl(rawUrl) {
+      const trimmed = (rawUrl || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "https://" + trimmed;
+    }
+
+    function openPosterLink(rawUrl) {
+      const url = normalizeExternalUrl(rawUrl);
+      if (!url) return;
+      try {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } catch (err) {
+        console.error("Failed to open poster URL:", err);
+        showToast("연결된 URL을 열 수 없습니다.", "error");
+      }
+    }
+
+    function handleMainPosterClick(event) {
+      event.stopPropagation();
+      const slides = boardState.mainSlides && boardState.mainSlides.length > 0
+        ? boardState.mainSlides
+        : getDefaultBoardData().mainSlides;
+      const current = slides[currentSlideIndex];
+      if (!current) return;
+
+      // 전용 이동 URL 우선, 없으면 이미지 URL이 외부 웹주소인 경우 fallback 확인
+      if (current.linkUrl && current.linkUrl.trim()) {
+        openPosterLink(current.linkUrl);
+      } else if (current.imageUrl && /^https?:\/\//i.test(current.imageUrl.trim())) {
+        openPosterLink(current.imageUrl);
+      }
+    }
+
+    function handleSubPosterClick(event, idx) {
+      event.stopPropagation();
+      const posters = (boardState.subPosters || []).filter((item) => item && item.active !== false);
+      const item = posters[idx];
+      if (!item) return;
+
+      // 전용 이동 URL 우선, 없으면 이미지 URL이 외부 웹주소인 경우 fallback 확인
+      if (item.linkUrl && item.linkUrl.trim()) {
+        openPosterLink(item.linkUrl);
+      } else if (item.imageUrl && /^https?:\/\//i.test(item.imageUrl.trim())) {
+        openPosterLink(item.imageUrl);
+      }
+    }
+
     // =========================================================================
-    // 6. 편집 관리자 모달, PIN 인증, 이미지 업로드, 채널 공유 및 백업 로직
+    // 6. 편집 관리자 모달, PIN 인증 (10초 자동 닫힘), 이미지 업로드, 채널 공유 및 백업 로직
     // =========================================================================
     function openEditModalDirect() {
       draftState = JSON.parse(JSON.stringify(boardState));
@@ -980,12 +1096,50 @@
       lucide.createIcons();
     }
 
+    function clearPinAutoCloseTimer() {
+      if (pinAutoCloseInterval) {
+        clearInterval(pinAutoCloseInterval);
+        pinAutoCloseInterval = null;
+      }
+    }
+
+    function updatePinCountdownUI() {
+      const badge = document.getElementById("pinCountdownBadge");
+      const bar = document.getElementById("pinCountdownBar");
+      if (badge) {
+        badge.textContent = `${pinRemainingSeconds}초 후 자동 닫힘`;
+      }
+      if (bar) {
+        bar.style.width = `${Math.max(0, (pinRemainingSeconds / 10) * 100)}%`;
+      }
+    }
+
+    function startPinAutoCloseTimer() {
+      clearPinAutoCloseTimer();
+      pinRemainingSeconds = 10;
+      updatePinCountdownUI();
+
+      pinAutoCloseInterval = setInterval(() => {
+        pinRemainingSeconds -= 1;
+        updatePinCountdownUI();
+        if (pinRemainingSeconds <= 0) {
+          closePinModal();
+        }
+      }, 1000);
+    }
+
+    function resetPinAutoCloseTimer() {
+      if (document.getElementById("pinModal").classList.contains("hidden")) return;
+      startPinAutoCloseTimer();
+    }
+
     function openEditModal() {
       const configuredPin = (boardState.adminPin || "").trim();
       if (configuredPin) {
         const pinInput = document.getElementById("pinVerifyInput");
         pinInput.value = "";
         document.getElementById("pinModal").classList.remove("hidden");
+        startPinAutoCloseTimer();
         setTimeout(() => pinInput.focus(), 50);
         lucide.createIcons();
       } else {
@@ -994,6 +1148,7 @@
     }
 
     function closePinModal() {
+      clearPinAutoCloseTimer();
       document.getElementById("pinModal").classList.add("hidden");
     }
 
@@ -1008,6 +1163,7 @@
         const pinInput = document.getElementById("pinVerifyInput");
         pinInput.value = "";
         pinInput.focus();
+        resetPinAutoCloseTimer();
       }
     }
 
@@ -1104,6 +1260,10 @@
                 <input type="text" value="${escapeHtml(slide.title || "")}" oninput="updateMainSlideField(${idx}, 'title', this.value)" placeholder="포스터 안내 제목 입력" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/10 text-xs text-white focus:outline-none focus:border-indigo-500" />
               </div>
               <div>
+                <label class="block text-[11px] text-emerald-300 mb-0.5">포스터 클릭 시 이동할 URL (선택)</label>
+                <input type="text" value="${escapeHtml(slide.linkUrl || "")}" oninput="updateMainSlideField(${idx}, 'linkUrl', this.value)" placeholder="https://example.com (클릭 시 새 창 열림)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/25 text-[11px] text-emerald-200 focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
                 <label class="block text-[11px] text-slate-400 mb-0.5">또는 이미지 URL 직접 입력</label>
                 <input type="text" value="${slide.imageUrl && slide.imageUrl.startsWith("data:") ? "" : escapeHtml(slide.imageUrl || "")}" onchange="updateMainSlideField(${idx}, 'imageUrl', this.value, true)" placeholder="https://... (직접 파일 업로드 시 비워둠)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-slate-300 focus:outline-none focus:border-indigo-500" />
               </div>
@@ -1122,6 +1282,7 @@
         id: "m_" + Date.now(),
         badge: "NEW NOTICE",
         title: `새 순환 포스터 ${newNum}`,
+        linkUrl: "",
         imageUrl: createPosterSvgDataUrl({
           bg1: "#1e293b", bg2: "#0f172a", accent: "#6366f1",
           badge: "NEW POSTER",
@@ -1228,6 +1389,7 @@
           <div class="space-y-1.5">
             <input type="text" value="${escapeHtml(item.badge || "")}" oninput="updateSubPosterField(${idx}, 'badge', this.value)" placeholder="뱃지 (예: 공지)" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-white focus:outline-none focus:border-sky-500" />
             <input type="text" value="${escapeHtml(item.title || "")}" oninput="updateSubPosterField(${idx}, 'title', this.value)" placeholder="포스터 제목" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-white focus:outline-none focus:border-sky-500" />
+            <input type="text" value="${escapeHtml(item.linkUrl || "")}" oninput="updateSubPosterField(${idx}, 'linkUrl', this.value)" placeholder="클릭 시 이동할 웹 URL (https://...)" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-emerald-500/25 text-[10px] text-emerald-200 focus:outline-none focus:border-emerald-400" />
             <input type="text" value="${item.imageUrl && item.imageUrl.startsWith("data:") ? "" : escapeHtml(item.imageUrl || "")}" onchange="updateSubPosterField(${idx}, 'imageUrl', this.value, true)" placeholder="이미지 URL 직접 입력" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[10px] text-slate-300 focus:outline-none focus:border-sky-500" />
           </div>
         </div>
@@ -1244,6 +1406,7 @@
         active: true,
         badge: "안내",
         title: `새 고정 포스터 ${newNum}`,
+        linkUrl: "",
         imageUrl: createPosterSvgDataUrl({
           bg1: "#0f172a", bg2: "#1e1b4b", accent: "#38bdf8",
           badge: "POSTER",
@@ -1440,6 +1603,9 @@
       closeEditModal,
       closePinModal,
       verifyPinAndOpen,
+      resetPinAutoCloseTimer,
+      handleMainPosterClick,
+      handleSubPosterClick,
       switchTab,
       addMainSlideItem,
       updateMainSlideField,
@@ -1475,7 +1641,7 @@
       }
     }
 
-    // 단축키 'E' 또는 상단 바/화면 더블클릭으로 편집 모달 열기
+    // 단축키 'E' 또는 포스터 외 배경 클릭으로 편집 모달 열기
     document.addEventListener("keydown", (e) => {
       const isModalOpen = !document.getElementById("editModal").classList.contains("hidden") ||
                           !document.getElementById("pinModal").classList.contains("hidden");
@@ -1495,13 +1661,21 @@
       }
     });
 
-    document.getElementById("topBar").addEventListener("dblclick", () => {
-      openEditModal();
-    });
+    function handleBackgroundClick(e) {
+      const isAnyModalOpen =
+        !document.getElementById("editModal").classList.contains("hidden") ||
+        !document.getElementById("pinModal").classList.contains("hidden") ||
+        !document.getElementById("resetConfirmModal").classList.contains("hidden");
+      if (isAnyModalOpen) return;
 
-    document.getElementById("signageCanvas").addEventListener("dblclick", () => {
+      // 포스터 카드 영역을 클릭한 경우 편집 모드로 진입하지 않음
+      if (e.target.closest(".poster-item-surface")) return;
+
       openEditModal();
-    });
+    }
+
+    document.getElementById("topBar").addEventListener("click", handleBackgroundClick);
+    document.getElementById("signageCanvas").addEventListener("click", handleBackgroundClick);
 
     // 토스트 메시지 출력
     function showToast(message, type = "info") {
