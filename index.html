@@ -6,7 +6,7 @@
   <title>디지털 사이니지 전자 게시판 (1920x1080)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Pretendard & Inter -->
+  <!-- Google Fonts: Noto Sans KR & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #090b10;
+      background-color: #060913;
       color: #f8fafc;
       overflow: hidden;
       user-select: none;
@@ -49,6 +49,167 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(148, 163, 184, 0.8);
+    }
+
+    /* ===================================================================== */
+    /* 60fps 풀스크린 오로라/메시 그라데이션 모션 배경                         */
+    /* ===================================================================== */
+    .aurora-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      --bg-base-1: #070b18;
+      --bg-base-2: #121836;
+      --bg-base-3: #091529;
+      --orb-1: rgba(99, 102, 241, 0.58);
+      --orb-2: rgba(14, 165, 233, 0.50);
+      --orb-3: rgba(168, 85, 247, 0.48);
+      --orb-4: rgba(16, 185, 129, 0.38);
+      --motion-scale: 1;
+      background: linear-gradient(125deg, var(--bg-base-1), var(--bg-base-2), var(--bg-base-3), var(--bg-base-1));
+      background-size: 320% 320%;
+      animation: baseGradientFlow calc(20s * var(--motion-scale)) ease-in-out infinite;
+    }
+
+    /* 테마 프리셋 */
+    .aurora-bg-layer[data-theme="midnight-aurora"] {
+      --bg-base-1: #070b18;
+      --bg-base-2: #14193b;
+      --bg-base-3: #0a182e;
+      --orb-1: rgba(99, 102, 241, 0.58);
+      --orb-2: rgba(56, 189, 248, 0.50);
+      --orb-3: rgba(168, 85, 247, 0.48);
+      --orb-4: rgba(45, 212, 191, 0.36);
+    }
+    .aurora-bg-layer[data-theme="deep-ocean"] {
+      --bg-base-1: #040d1a;
+      --bg-base-2: #0a2540;
+      --bg-base-3: #061b29;
+      --orb-1: rgba(14, 165, 233, 0.58);
+      --orb-2: rgba(20, 184, 166, 0.50);
+      --orb-3: rgba(37, 99, 235, 0.50);
+      --orb-4: rgba(125, 211, 252, 0.34);
+    }
+    .aurora-bg-layer[data-theme="warm-sunset"] {
+      --bg-base-1: #160914;
+      --bg-base-2: #2b1025;
+      --bg-base-3: #1b102c;
+      --orb-1: rgba(244, 63, 94, 0.55);
+      --orb-2: rgba(245, 158, 11, 0.45);
+      --orb-3: rgba(168, 85, 247, 0.50);
+      --orb-4: rgba(251, 113, 133, 0.40);
+    }
+    .aurora-bg-layer[data-theme="emerald-mist"] {
+      --bg-base-1: #051311;
+      --bg-base-2: #0c2925;
+      --bg-base-3: #091b24;
+      --orb-1: rgba(16, 185, 129, 0.56);
+      --orb-2: rgba(20, 184, 166, 0.48);
+      --orb-3: rgba(6, 182, 212, 0.44);
+      --orb-4: rgba(132, 204, 22, 0.32);
+    }
+    .aurora-bg-layer[data-theme="monochrome-silver"] {
+      --bg-base-1: #090b10;
+      --bg-base-2: #181d29;
+      --bg-base-3: #10141f;
+      --orb-1: rgba(148, 163, 184, 0.40);
+      --orb-2: rgba(203, 213, 225, 0.30);
+      --orb-3: rgba(100, 116, 139, 0.42);
+      --orb-4: rgba(226, 232, 240, 0.24);
+    }
+
+    /* 모션 속도 프리셋 */
+    .aurora-bg-layer[data-speed="slow"] {
+      --motion-scale: 1.8;
+    }
+    .aurora-bg-layer[data-speed="normal"] {
+      --motion-scale: 1;
+    }
+    .aurora-bg-layer[data-speed="fast"] {
+      --motion-scale: 0.52;
+    }
+    .aurora-bg-layer[data-speed="paused"],
+    .aurora-bg-layer[data-speed="paused"] .aurora-orb {
+      animation-play-state: paused !important;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      mix-blend-mode: screen;
+      will-change: transform;
+      opacity: 0.92;
+    }
+
+    .aurora-orb-1 {
+      width: 58vw;
+      height: 58vw;
+      top: -18vw;
+      left: -12vw;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      animation: orbDrift1 calc(18s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-2 {
+      width: 54vw;
+      height: 54vw;
+      bottom: -20vw;
+      right: -10vw;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation: orbDrift2 calc(22s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-3 {
+      width: 48vw;
+      height: 48vw;
+      top: 22vh;
+      left: 34vw;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation: orbDrift3 calc(16s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-4 {
+      width: 42vw;
+      height: 42vw;
+      bottom: 8vh;
+      left: 8vw;
+      background: radial-gradient(circle, var(--orb-4) 0%, transparent 70%);
+      animation: orbDrift4 calc(24s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(6, 9, 19, 0.12) 0%, rgba(4, 6, 14, 0.58) 100%);
+    }
+
+    @keyframes baseGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes orbDrift1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18vw, 12vh, 0) scale(1.16); }
+      100% { transform: translate3d(8vw, 24vh, 0) scale(0.95); }
+    }
+    @keyframes orbDrift2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      50% { transform: translate3d(-16vw, -14vh, 0) scale(0.92); }
+      100% { transform: translate3d(-24vw, -6vh, 0) scale(1.18); }
+    }
+    @keyframes orbDrift3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); }
+      50% { transform: translate3d(-14vw, 14vh, 0) scale(1.15); }
+      100% { transform: translate3d(16vw, -12vh, 0) scale(1.02); }
+    }
+    @keyframes orbDrift4 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20vw, -16vh, 0) scale(1.14); }
+      100% { transform: translate3d(10vw, -26vh, 0) scale(0.9); }
     }
 
     /* 슬라이드 전환 애니메이션 */
@@ -80,199 +241,59 @@
       transform: scale(1);
     }
 
-    /* 은은한 네온 글로우 & 보드 스타일 */
+    /* 보드 유리 카드 프레임 */
     .board-glass {
-      background: linear-gradient(145deg, rgba(20, 25, 38, 0.88), rgba(11, 14, 23, 0.94));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(145deg, rgba(18, 24, 38, 0.84), rgba(10, 13, 22, 0.90));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
     }
 
-    /* ===================================================================== */
-    /* 60fps 풀스크린 애니메이션 메시 / 오로라 그라데이션 모션 배경          */
-    /* ===================================================================== */
-    .aurora-bg-layer {
-      --bg-base: #060913;
-      --orb-1: rgba(99, 102, 241, 0.55);
-      --orb-2: rgba(14, 165, 233, 0.45);
-      --orb-3: rgba(168, 85, 247, 0.42);
-      --orb-4: rgba(16, 185, 129, 0.32);
-      --motion-scale: 1;
-      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.4) 0%, var(--bg-base) 100%);
-      background-color: var(--bg-base);
-      transition: background-color 0.8s ease;
-    }
-
-    /* 테마 프리셋 */
-    .aurora-bg-layer[data-bg-theme="midnight-aurora"] {
-      --bg-base: #060913;
-      --orb-1: rgba(99, 102, 241, 0.55);
-      --orb-2: rgba(14, 165, 233, 0.45);
-      --orb-3: rgba(168, 85, 247, 0.42);
-      --orb-4: rgba(16, 185, 129, 0.30);
-    }
-    .aurora-bg-layer[data-bg-theme="deep-ocean"] {
-      --bg-base: #040b16;
-      --orb-1: rgba(2, 132, 199, 0.55);
-      --orb-2: rgba(6, 182, 212, 0.45);
-      --orb-3: rgba(30, 64, 175, 0.50);
-      --orb-4: rgba(56, 189, 248, 0.32);
-    }
-    .aurora-bg-layer[data-bg-theme="warm-sunset"] {
-      --bg-base: #12070c;
-      --orb-1: rgba(244, 63, 94, 0.48);
-      --orb-2: rgba(249, 115, 22, 0.42);
-      --orb-3: rgba(168, 85, 247, 0.40);
-      --orb-4: rgba(251, 191, 36, 0.28);
-    }
-    .aurora-bg-layer[data-bg-theme="emerald-mist"] {
-      --bg-base: #04100d;
-      --orb-1: rgba(16, 185, 129, 0.48);
-      --orb-2: rgba(20, 184, 166, 0.42);
-      --orb-3: rgba(6, 95, 70, 0.55);
-      --orb-4: rgba(56, 189, 248, 0.28);
-    }
-    .aurora-bg-layer[data-bg-theme="monochrome-silver"] {
-      --bg-base: #08090c;
-      --orb-1: rgba(148, 163, 184, 0.34);
-      --orb-2: rgba(100, 116, 139, 0.30);
-      --orb-3: rgba(226, 232, 240, 0.22);
-      --orb-4: rgba(71, 85, 105, 0.38);
-    }
-
-    /* 모션 속도 제어 */
-    .aurora-bg-layer[data-bg-speed="slow"] { --motion-scale: 1.8; }
-    .aurora-bg-layer[data-bg-speed="normal"] { --motion-scale: 1; }
-    .aurora-bg-layer[data-bg-speed="fast"] { --motion-scale: 0.48; }
-    .aurora-bg-layer[data-bg-speed="paused"] .aurora-orb {
-      animation-play-state: paused !important;
-    }
-
-    .aurora-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(110px);
-      will-change: transform;
-      mix-blend-mode: screen;
-      transition: background 0.9s ease;
-    }
-
-    .aurora-orb-1 {
-      width: 58vw;
-      height: 58vw;
-      top: -18vw;
-      left: -12vw;
-      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
-      animation: auroraFloat1 calc(22s * var(--motion-scale)) ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-2 {
-      width: 52vw;
-      height: 52vw;
-      bottom: -20vw;
-      right: -10vw;
-      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
-      animation: auroraFloat2 calc(26s * var(--motion-scale)) ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-3 {
-      width: 46vw;
-      height: 46vw;
-      top: 22vh;
-      right: 14vw;
-      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
-      animation: auroraFloat3 calc(30s * var(--motion-scale)) ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-4 {
-      width: 44vw;
-      height: 44vw;
-      bottom: 8vh;
-      left: 20vw;
-      background: radial-gradient(circle, var(--orb-4) 0%, transparent 70%);
-      animation: auroraFloat4 calc(24s * var(--motion-scale)) ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraFloat1 {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(14vw, 10vh, 0) scale(1.14); }
-      100% { transform: translate3d(6vw, 20vh, 0) scale(0.95); }
-    }
-    @keyframes auroraFloat2 {
-      0%   { transform: translate3d(0, 0, 0) scale(1.05); }
-      50%  { transform: translate3d(-15vw, -12vh, 0) scale(0.92); }
-      100% { transform: translate3d(-8vw, -22vh, 0) scale(1.12); }
-    }
-    @keyframes auroraFloat3 {
-      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
-      50%  { transform: translate3d(-16vw, 12vh, 0) scale(1.16); }
-      100% { transform: translate3d(8vw, -10vh, 0) scale(1.02); }
-    }
-    @keyframes auroraFloat4 {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(12vw, -14vh, 0) scale(1.12); }
-      100% { transform: translate3d(-10vw, 8vh, 0) scale(0.94); }
-    }
-
-    /* 미세한 필름 그레인 / 노이즈 텍스처 오버레이 (고급 글래스모피즘 질감) */
-    .aurora-noise {
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 200px 200px;
-    }
-
-    /* 진행률 바 애니메이션 */
+    /* 상단 슬라이드 진행률 바 애니메이션 */
     @keyframes progressFill {
       from { width: 0%; }
       to { width: 100%; }
     }
   </style>
 </head>
-<body class="relative flex flex-col h-screen w-screen overflow-hidden bg-[#07090e] text-slate-100 cursor-default">
+<body class="relative flex flex-col h-screen w-screen overflow-hidden text-slate-100 cursor-default">
 
-  <!-- 페이지 배경: 일렁이는 그라데이션 임베드 레이어 -->
-  <div id="pageBgLayer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none bg-ambient-fallback">
-    <iframe
-<body class="relative flex flex-col h-screen w-screen overflow-hidden bg-[#060913] text-slate-100 cursor-default">
-
-  <!-- 페이지 배경: 60fps 풀스크린 애니메이션 메시 / 오로라 그라데이션 모션 레이어 -->
-  <div id="pageBgLayer" data-bg-theme="midnight-aurora" data-bg-speed="normal" class="aurora-bg-layer fixed inset-0 z-0 overflow-hidden pointer-events-none select-none">
+  <!-- 전체 화면 일렁이는 그라데이션 모션 배경 레이어 -->
+  <div id="auroraBackground" class="aurora-bg-layer" data-theme="midnight-aurora" data-speed="normal" aria-hidden="true">
     <div class="aurora-orb aurora-orb-1"></div>
     <div class="aurora-orb aurora-orb-2"></div>
     <div class="aurora-orb aurora-orb-3"></div>
     <div class="aurora-orb aurora-orb-4"></div>
-    <!-- 미세한 노이즈 텍스처 및 포스터 가독성 유지용 다크 비네팅 오버레이 -->
-    <div class="aurora-noise absolute inset-0 opacity-60"></div>
-    <div class="absolute inset-0 bg-[#050811]/35"></div>
+    <div class="aurora-vignette"></div>
   </div>
 
   <!-- 상단 상태 바 (표시용 화면: 동기화 LED, 전체 게시판 제목, 현재 시간만 표시) -->
-  <header id="topBar" class="relative h-12 px-6 flex items-center justify-between border-b border-white/10 bg-[#0c101a]/75 backdrop-blur-md shrink-0 z-20">
+  <header id="topBar" class="relative h-12 px-6 flex items-center justify-between border-b border-white/10 bg-[#0a0f1c]/55 backdrop-blur-xl shrink-0 z-20">
     <div class="flex items-center gap-3">
       <div id="syncLed" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#fbbf24]" title="실시간 동기화 상태"></div>
-      <h1 id="boardTitleDisplay" class="text-base md:text-lg font-bold tracking-tight text-white">
+      <h1 id="boardTitleDisplay" class="text-base md:text-lg font-bold tracking-tight text-white drop-shadow">
         캠퍼스 통합 전자게시판
       </h1>
     </div>
 
     <!-- 우측 현재 시간만 표시 -->
     <div class="flex items-center">
-      <span id="currentTime" class="text-base md:text-lg font-bold text-sky-400 tabular-nums tracking-wider">15:00:00</span>
+      <span id="currentTime" class="text-base md:text-lg font-bold text-sky-300 tabular-nums tracking-wider drop-shadow">00:00:00</span>
     </div>
   </header>
 
-  <!-- 메인 16:9 사이니지 캔버스 영역 (호버 반응 완전 제거, 배경 클릭 시 편집 모드 진입) -->
+  <!-- 메인 16:9 사이니지 캔버스 영역 (비터치형: 호버 효과 없음, 포스터 외 배경 클릭 시 편집 모드 진입) -->
   <main id="signageCanvas" class="relative z-10 flex-1 w-full h-[calc(100vh-3rem)] p-3 md:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 lg:gap-5 overflow-hidden">
     
     <!-- 좌측 메인 영역: 1080x1350 (4:5 비율) 자동 순환 메인 포스터 -->
     <section class="h-full flex items-center justify-center shrink-0">
-      <div id="mainSliderWrapper" onclick="handleMainPosterClick(event)" class="poster-item-surface relative h-full max-h-full aspect-poster rounded-2xl overflow-hidden board-glass shadow-2xl">
+      <div id="mainSliderWrapper" class="poster-item-surface relative h-full max-h-full aspect-poster rounded-2xl overflow-hidden board-glass shadow-2xl">
         
         <!-- 슬라이드 이미지 컨테이너 -->
         <div id="mainSlidesContainer" class="relative w-full h-full bg-slate-900">
           <!-- JS로 동적 렌더링 -->
         </div>
 
-        <!-- 하단 캡션 & 반응형 페이지 인디케이터 오버레이 (숫자 번호 삭제, 크기 확대 및 상단 여백 이동) -->
+        <!-- 하단 캡션 & 반응형 페이지 인디케이터 오버레이 (숫자 번호 없음, 소제목/대제목 확대 및 상향 배치) -->
         <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-20 pb-8 px-7 flex flex-col gap-4 pointer-events-none">
           <div class="flex flex-col gap-1.5">
             <div>
@@ -285,7 +306,7 @@
             </h2>
           </div>
 
-          <!-- 글자 바로 아래 반응형 페이지 인디케이터 (알약형 프로그레스 도트 바) -->
+          <!-- 글자 아래 반응형 페이지 인디케이터 (알약형 도트 바) -->
           <div id="mainSlideIndicators" class="flex items-center gap-2 pt-1">
             <!-- JS로 렌더링 -->
           </div>
@@ -310,7 +331,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- 편집 관리자 모달 (장소/계정 제약 없이 즉시 편집 & 클라우드 실시간 동기화) -->
+  <!-- 편집 관리자 모달 (장소/계정 제약 없이 즉시 편집 & 3중 영구 저장)        -->
   <!-- ===================================================================== -->
   <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 md:p-6">
     <div class="bg-[#0f1420] border border-white/15 rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col shadow-2xl overflow-hidden">
@@ -324,9 +345,9 @@
           <div>
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               전자 게시판 원격 편집기
-              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">실시간 자동 동기화</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">자동 압축 · 영구 저장</span>
             </h2>
-            <p class="text-xs text-slate-400">이미지 업로드 시 자동 압축되어 클라우드에 즉시 저장되며, 모든 사이니지 화면에 자동 반영됩니다.</p>
+            <p class="text-xs text-slate-400">이미지와 제목 변경 사항은 기기(IndexedDB)와 클라우드에 동시 저장되어 새로고침 후에도 안전하게 유지됩니다.</p>
           </div>
         </div>
 
@@ -352,8 +373,8 @@
           <span>2. 우측 고정 포스터 (자동 반응형)</span>
         </button>
         <button onclick="switchTab('syncSettings')" id="tab-syncSettings" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 cursor-pointer whitespace-nowrap">
-          <i data-lucide="share-2" class="w-4 h-4"></i>
-          <span>3. 원격 URL 공유 · PIN · 백업</span>
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>3. 배경 모션 · 원격 공유 · PIN · 백업</span>
         </button>
       </div>
 
@@ -362,7 +383,6 @@
 
         <!-- [탭 1] 좌측 순환 포스터 관리 -->
         <div id="panel-mainSlider" class="space-y-6">
-          <!-- 슬라이드 설정 바 -->
           <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-4">
               <div>
@@ -389,20 +409,19 @@
             </button>
           </div>
 
-          <!-- 메인 슬라이드 에디터 목록 -->
           <div id="mainSlideEditorList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- JS로 렌더링 -->
           </div>
         </div>
 
-        <!-- [탭 2] 우측 고정 포스터 관리 (수동 분할 선택 제거, 자동 반응형 배치) -->
+        <!-- [탭 2] 우측 고정 포스터 관리 -->
         <div id="panel-subGrid" class="hidden space-y-6">
           <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-6">
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-bold text-white">현재 등록된 고정 포스터:</span>
-                  <span id="subPosterCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">8개</span>
+                  <span id="subPosterCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">6개</span>
                 </div>
                 <p class="text-xs text-slate-400 mt-1">
                   포스터를 추가하거나 삭제하면 개수에 맞춰 우측 화면의 행/열이 자동으로 균형 있게 배치됩니다.
@@ -424,16 +443,43 @@
             </button>
           </div>
 
-          <!-- 고정 포스터 에디터 그리드 -->
           <div id="subPostersEditorList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- JS로 렌더링 -->
           </div>
         </div>
 
-        <!-- [탭 3] 원격 공유 · PIN 잠금 · 백업 -->
+        <!-- [탭 3] 배경 모션 · 원격 공유 · PIN 잠금 · 백업 -->
         <div id="panel-syncSettings" class="hidden space-y-6">
+          <!-- 배경 그라데이션 모션 설정 카드 -->
+          <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+            <div class="flex items-center gap-2 text-sky-400 font-bold text-base">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              <h3>배경 그라데이션 모션 설정</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-300 font-semibold mb-1.5">배경 컬러 테마</label>
+                <select id="inputBgTheme" onchange="previewBackgroundSettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-500">
+                  <option value="midnight-aurora">미드나잇 오로라 (인디고 · 시안 · 바이올렛)</option>
+                  <option value="deep-ocean">딥 오션 블루 (스카이 · 에메랄드 · 블루)</option>
+                  <option value="warm-sunset">웜 선셋 (로즈 · 앰버 · 퍼플)</option>
+                  <option value="emerald-mist">에메랄드 미스트 (그린 · 틸 · 시안)</option>
+                  <option value="monochrome-silver">모노크롬 실버 (차콜 · 실버 그레이)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 font-semibold mb-1.5">그라데이션 일렁임 속도</label>
+                <select id="inputBgSpeed" onchange="previewBackgroundSettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-500">
+                  <option value="slow">느리게 (은은한 움직임)</option>
+                  <option value="normal">보통 (기본 권장)</option>
+                  <option value="fast">빠르게 (역동적인 모션)</option>
+                  <option value="paused">정지 (고정 배경)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
             <!-- 게시판 기본 및 원격 공유 채널 설정 -->
             <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
               <div class="flex items-center gap-2 text-indigo-400 font-bold text-base">
@@ -441,19 +487,19 @@
                 <h3>게시판 이름 및 원격 보드 채널</h3>
               </div>
               <p class="text-xs text-slate-400 leading-relaxed">
-                회원가입이나 계정 로그인 없이 아래 <strong>웹주소(URL)</strong>만으로 접속해 즉시 편집할 수 있으며, 동일한 <strong>보드 채널 ID</strong>를 띄워둔 모든 전자 게시판에 실시간 반영됩니다.
+                계정 로그인 없이 아래 <strong>웹주소(URL)</strong>만으로 접속해 즉시 편집할 수 있으며, 동일한 <strong>보드 채널 ID</strong>를 띄워둔 모든 전자 게시판에 실시간 반영됩니다.
               </p>
 
               <div class="space-y-3">
                 <div>
                   <label class="block text-xs text-slate-300 font-semibold mb-1">상단 게시판 타이틀</label>
-                  <input type="text" id="inputBoardTitle" placeholder="예: SMART INFORMATION BOARD" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
+                  <input type="text" id="inputBoardTitle" placeholder="예: 캠퍼스 통합 전자게시판" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
                 </div>
 
                 <div>
                   <label class="block text-xs text-slate-300 font-semibold mb-1">원격 동기화 보드 ID (영문/숫자)</label>
                   <div class="flex gap-2">
-                    <input type="text" id="inputBoardId" placeholder="public-main-board" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm font-mono text-emerald-300 focus:outline-none focus:border-indigo-500" />
+                    <input type="text" id="inputBoardId" placeholder="main-board" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm font-mono text-emerald-300 focus:outline-none focus:border-indigo-500" />
                     <button onclick="switchBoardChannel()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-white/10 cursor-pointer">
                       채널 전환
                     </button>
@@ -491,19 +537,19 @@
                   <i data-lucide="shield-check" class="w-5 h-5"></i>
                   <h3>편집 잠금 PIN 및 백업 관리</h3>
                 </div>
-                <span id="pinStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10">
+                <span id="pinStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10">
                   🔓 PIN 미설정
                 </span>
               </div>
               <p class="text-xs text-slate-400 leading-relaxed">
-                공공장소 전자 게시판의 임의 조작을 방지하려면 4~6자리 PIN 번호를 설정하세요. 설정된 PIN은 브라우저와 클라우드에 이중 저장되어 새로고침해도 유지됩니다.
+                PIN 번호를 저장하면 새로고침 후에도 영구 유지됩니다. 잠금 상태에서 배경을 클릭하면 PIN 입력창이 뜨며 <strong>10초 내 미입력 시 자동 종료</strong>됩니다.
               </p>
 
               <div class="space-y-4">
                 <div>
-                  <label class="block text-xs text-slate-300 font-semibold mb-1">편집기 열기 PIN 번호 (4~6자리 숫자)</label>
+                  <label class="block text-xs text-slate-300 font-semibold mb-1">편집기 열기 PIN 번호 (4~6자리)</label>
                   <div class="flex gap-2">
-                    <input type="password" id="inputAdminPin" maxlength="6" placeholder="미설정 시 빈칸 유지" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-500" />
+                    <input type="password" id="inputAdminPin" maxlength="6" placeholder="예: 1234" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-500" />
                     <button onclick="savePinImmediately()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white cursor-pointer whitespace-nowrap">
                       PIN 저장
                     </button>
@@ -513,45 +559,16 @@
                   </div>
                 </div>
 
-                <!-- 배경 그라데이션 모션 설정 -->
-                <div class="pt-3 border-t border-white/10 space-y-3">
-                  <div class="flex items-center gap-2 text-sky-400 font-bold text-sm">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span>배경 그라데이션 모션</span>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">컬러 테마 프리셋</label>
-                      <select id="inputBgTheme" onchange="previewBackgroundSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-500">
-                        <option value="midnight-aurora">미드나잇 오로라 (기본)</option>
-                        <option value="deep-ocean">딥 오션 블루</option>
-                        <option value="warm-sunset">웜 선셋</option>
-                        <option value="emerald-mist">에메랄드 미스트</option>
-                        <option value="monochrome-silver">모노크롬 실버</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">모션 속도</label>
-                      <select id="inputBgSpeed" onchange="previewBackgroundSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-500">
-                        <option value="slow">느리게</option>
-                        <option value="normal">보통 (권장)</option>
-                        <option value="fast">빠르게</option>
-                        <option value="paused">정지</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
                 <div class="pt-2 border-t border-white/10 space-y-2.5">
                   <label class="block text-xs text-slate-300 font-semibold">전체 데이터 파일 백업 / 불러오기 (JSON)</label>
                   <div class="flex flex-wrap gap-2">
                     <button onclick="exportBoardJson()" class="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition-all cursor-pointer">
                       <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
-                      <span>JSON 파일로 내보내기</span>
+                      <span>JSON 내보내기</span>
                     </button>
                     <label class="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition-all cursor-pointer">
                       <i data-lucide="upload" class="w-4 h-4 text-emerald-400"></i>
-                      <span>JSON 파일 불러오기</span>
+                      <span>JSON 불러오기</span>
                       <input type="file" accept=".json" onchange="importBoardJson(event)" class="hidden" />
                     </label>
                   </div>
@@ -565,7 +582,6 @@
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -573,7 +589,7 @@
       <!-- 모달 하단 푸터 -->
       <div class="px-6 py-3.5 border-t border-white/10 bg-[#141b2b] flex items-center justify-between text-xs text-slate-400 shrink-0">
         <div>
-          💡 팁: 포스터가 아닌 <strong>배경 빈 공간</strong>을 클릭하거나 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-white/10">E</kbd> 키를 누르면 편집 창이 열립니다.
+          💡 팁: 포스터 바깥 <strong>배경 빈 공간</strong>이나 <strong>상단 바를 클릭</strong>하거나, 키보드 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-white/10">E</kbd> 키를 누르면 편집 창이 열립니다.
         </div>
         <div class="flex items-center gap-2">
           <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold cursor-pointer">
@@ -587,7 +603,7 @@
     </div>
   </div>
 
-  <!-- PIN 인증 모달 (PIN 설정 시에만 표시, 10초 미입력 시 자동 종료) -->
+  <!-- PIN 인증 모달 (10초 이내 미입력 시 자동 종료) -->
   <div id="pinModal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-[#121826] border border-white/15 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -595,16 +611,28 @@
           <i data-lucide="lock" class="w-5 h-5"></i>
           <h3 class="text-base font-bold text-white">관리자 PIN 번호 입력</h3>
         </div>
-        <span id="pinCountdownBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 tabular-nums">
-          10초 후 자동 닫힘
+        <span id="pinCountdownBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 tabular-nums">
+          10초 후 종료
         </span>
       </div>
-      <p class="text-xs text-slate-400">게시판 편집 권한 확인을 위해 설정된 PIN 번호를 입력하세요.</p>
-      <input type="password" id="pinVerifyInput" maxlength="6" placeholder="PIN 번호 입력" oninput="resetPinAutoCloseTimer()" onkeydown="if(event.key==='Enter') verifyPinAndOpen()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-center text-lg tracking-widest font-bold text-white focus:outline-none focus:border-indigo-500" />
-      <!-- 10초 자동 닫힘 진행 바 -->
-      <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+
+      <p class="text-xs text-slate-400">편집 권한 확인을 위해 설정된 PIN 번호를 입력하세요. 10초 이내에 입력하지 않으면 자동으로 닫힙니다.</p>
+
+      <!-- 10초 자동 종료 프로그레스 바 -->
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
         <div id="pinCountdownBar" class="h-full bg-amber-400 transition-all duration-1000 ease-linear w-full"></div>
       </div>
+
+      <input
+        type="password"
+        id="pinVerifyInput"
+        maxlength="6"
+        placeholder="PIN 번호 입력"
+        oninput="resetPinAutoCloseTimer()"
+        onkeydown="if(event.key==='Enter') verifyPinAndOpen()"
+        class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-center text-lg tracking-widest font-bold text-white focus:outline-none focus:border-indigo-500"
+      />
+
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 cursor-pointer">취소</button>
         <button onclick="verifyPinAndOpen()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white cursor-pointer">확인</button>
@@ -631,12 +659,41 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // 안전한 Lucide 아이콘 렌더링 헬퍼
+    function safeCreateIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn("Lucide icon render skipped:", err);
+      }
+    }
 
     // =========================================================================
     // 1. 고해상도 1080x1350 (4:5 비율) 벡터 그래픽 포스터 생성기 (샘플 데이터용)
     // =========================================================================
-    function createPosterSvgDataUrl({ bg1, bg2, accent, badge, titleLine1, titleLine2, subtitle, dateText, footerText, patternType = 'circles' }) {
+    function createPosterSvgDataUrl({ bg1, bg2, accent, badge, titleLine1, titleLine2, subtitle, dateText, footerText, patternType = "circles" }) {
+      const patternMarkup =
+        patternType === "circles"
+          ? `<circle cx="920" cy="220" r="340" fill="${accent}" fill-opacity="0.18" />
+             <circle cx="140" cy="1120" r="290" fill="${accent}" fill-opacity="0.14" />
+             <circle cx="540" cy="675" r="430" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />`
+          : patternType === "grid"
+          ? `<g stroke="#ffffff" stroke-opacity="0.07" stroke-width="2">
+               <line x1="180" y1="0" x2="180" y2="1350" />
+               <line x1="540" y1="0" x2="540" y2="1350" />
+               <line x1="900" y1="0" x2="900" y2="1350" />
+               <line x1="0" y1="340" x2="1080" y2="340" />
+               <line x1="0" y1="680" x2="1080" y2="680" />
+               <line x1="0" y1="1020" x2="1080" y2="1020" />
+             </g>
+             <rect x="640" y="140" width="320" height="320" rx="48" fill="${accent}" fill-opacity="0.22" transform="rotate(15 800 300)" />`
+          : `<polygon points="1080,0 1080,680 420,0" fill="${accent}" fill-opacity="0.2" />
+             <polygon points="0,1350 0,760 640,1350" fill="${accent}" fill-opacity="0.15" />`;
+
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
           <defs>
@@ -650,51 +707,18 @@
             </linearGradient>
           </defs>
           <rect width="1080" height="1350" fill="url(#bgGrad)" />
-          
-          <!-- 장식용 그래픽 패턴 -->
-          ${patternType === 'circles' ? `
-            <circle cx="920" cy="220" r="340" fill="${accent}" fill-opacity="0.18" />
-            <circle cx="140" cy="1120" r="290" fill="${accent}" fill-opacity="0.14" />
-            <circle cx="540" cy="675" r="430" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
-          ` : patternType === 'grid' ? `
-            <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="2">
-              <line x1="180" y1="0" x2="180" y2="1350" />
-              <line x1="540" y1="0" x2="540" y2="1350" />
-              <line x1="900" y1="0" x2="900" y2="1350" />
-              <line x1="0" y1="340" x2="1080" y2="340" />
-              <line x1="0" y1="680" x2="1080" y2="680" />
-              <line x1="0" y1="1020" x2="1080" y2="1020" />
-            </g>
-            <rect x="640" y="140" width="320" height="320" rx="48" fill="${accent}" fill-opacity="0.22" transform="rotate(15 800 300)" />
-          ` : `
-            <polygon points="1080,0 1080,680 420,0" fill="${accent}" fill-opacity="0.2" />
-            <polygon points="0,1350 0,760 640,1350" fill="${accent}" fill-opacity="0.15" />
-          `}
-
-          <!-- 중앙 유리 프레임 카드 -->
+          ${patternMarkup}
           <rect x="72" y="84" width="936" height="1182" rx="44" fill="url(#cardGlow)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" />
-
-          <!-- 상단 뱃지 -->
           <rect x="130" y="150" width="320" height="58" rx="29" fill="${accent}" />
           <text x="290" y="188" font-family="sans-serif" font-size="26" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">${badge}</text>
-
-          <!-- 메인 타이틀 -->
           <text x="130" y="340" font-family="sans-serif" font-size="82" font-weight="900" fill="#ffffff" letter-spacing="-2">${titleLine1}</text>
           <text x="130" y="445" font-family="sans-serif" font-size="82" font-weight="900" fill="${accent}" letter-spacing="-2">${titleLine2}</text>
-
-          <!-- 구분선 -->
           <rect x="130" y="505" width="140" height="10" rx="5" fill="${accent}" />
-
-          <!-- 서브 설명 -->
           <text x="130" y="595" font-family="sans-serif" font-size="38" font-weight="500" fill="#e2e8f0">${subtitle}</text>
-
-          <!-- 중앙 비주얼 포인트 박스 -->
           <rect x="130" y="685" width="820" height="320" rx="32" fill="#000000" fill-opacity="0.28" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2" />
           <text x="180" y="775" font-family="sans-serif" font-size="28" font-weight="700" fill="${accent}">SCHEDULE &amp; LOCATION</text>
           <text x="180" y="845" font-family="sans-serif" font-size="44" font-weight="800" fill="#ffffff">${dateText}</text>
-          <text x="180" y="925" font-family="sans-serif" font-size="30" font-weight="400" fill="#cbd5e1">자세한 내용은 QR코드 및 안내 데스크 문의</text>
-
-          <!-- 하단 푸터 정보 -->
+          <text x="180" y="925" font-family="sans-serif" font-size="30" font-weight="400" fill="#cbd5e1">자세한 내용은 안내 데스크 문의</text>
           <line x1="130" y1="1090" x2="950" y2="1090" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2" />
           <text x="130" y="1165" font-family="sans-serif" font-size="32" font-weight="700" fill="#ffffff">${footerText}</text>
           <rect x="790" y="1115" width="160" height="72" rx="18" fill="#ffffff" fill-opacity="0.12" />
@@ -716,12 +740,12 @@
         slideInterval: 4,
         slideEffect: "fade",
         showSubLabels: true,
+        updatedAt: 0,
         mainSlides: [
           {
             id: "m1",
             badge: "SPECIAL LECTURE",
             title: "2026 AI & 미래 기술 혁신 트렌드 특강",
-            linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#1e1b4b", bg2: "#0f172a", accent: "#6366f1",
               badge: "SPECIAL LECTURE",
@@ -737,7 +761,6 @@
             id: "m2",
             badge: "RECRUITMENT",
             title: "2027 상반기 글로벌 인재 채용 설명회",
-            linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#064e3b", bg2: "#090d16", accent: "#10b981",
               badge: "CAREER FAIR",
@@ -753,7 +776,6 @@
             id: "m3",
             badge: "CONTEST 2026",
             title: "창의 융합 디자인 & 해커톤 공모전",
-            linkUrl: "",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#4c0519", bg2: "#0f172a", accent: "#f43f5e",
               badge: "OPEN CONTEST",
@@ -768,7 +790,7 @@
         ],
         subPosters: [
           {
-            id: "s1", active: true, badge: "공지", title: "동계 집중 코딩 부트캠프 모집", linkUrl: "",
+            id: "s1", active: true, badge: "공지", title: "동계 집중 코딩 부트캠프 모집",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#172554", bg2: "#090d16", accent: "#38bdf8",
               badge: "BOOTCAMP", titleLine1: "동계 집중", titleLine2: "웹·AI 부트캠프",
@@ -777,7 +799,7 @@
             })
           },
           {
-            id: "s2", active: true, badge: "행사", title: "겨울 문화 예술제 & 버스킹", linkUrl: "",
+            id: "s2", active: true, badge: "행사", title: "겨울 문화 예술제 & 버스킹",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#3b0764", bg2: "#0f172a", accent: "#c084fc",
               badge: "FESTIVAL", titleLine1: "WINTER NIGHT", titleLine2: "캠퍼스 문화예술제",
@@ -786,7 +808,7 @@
             })
           },
           {
-            id: "s3", active: true, badge: "안내", title: "중앙 도서관 동계 운영시간 안내", linkUrl: "",
+            id: "s3", active: true, badge: "안내", title: "중앙 도서관 동계 운영시간 안내",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#1e293b", bg2: "#090b10", accent: "#fbbf24",
               badge: "LIBRARY INFO", titleLine1: "동계 방학 기간", titleLine2: "도서관 운영 안내",
@@ -795,7 +817,7 @@
             })
           },
           {
-            id: "s4", active: true, badge: "모집", title: "글로벌 교환학생 파견 설명회", linkUrl: "",
+            id: "s4", active: true, badge: "모집", title: "글로벌 교환학생 파견 설명회",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#042f2e", bg2: "#090d16", accent: "#2dd4bf",
               badge: "GLOBAL", titleLine1: "해외 자매대학", titleLine2: "교환학생 모집 안내",
@@ -804,7 +826,7 @@
             })
           },
           {
-            id: "s5", active: true, badge: "장학", title: "2027-1학기 성적우수·복지 장학금", linkUrl: "",
+            id: "s5", active: true, badge: "장학", title: "2027-1학기 성적우수·복지 장학금",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#31102f", bg2: "#0f172a", accent: "#fb7185",
               badge: "SCHOLARSHIP", titleLine1: "2027학년도 1학기", titleLine2: "장학금 신청 공고",
@@ -813,7 +835,7 @@
             })
           },
           {
-            id: "s6", active: true, badge: "특강", title: "데이터 시각화 & BI 실무 워크숍", linkUrl: "",
+            id: "s6", active: true, badge: "특강", title: "데이터 시각화 & BI 실무 워크숍",
             imageUrl: createPosterSvgDataUrl({
               bg1: "#1e1b4b", bg2: "#090d16", accent: "#818cf8",
               badge: "WORKSHOP", titleLine1: "데이터 분석", titleLine2: "실무 역량 워크숍",
@@ -826,12 +848,28 @@
     }
 
     // =========================================================================
-    // 3. 상태 관리 및 Firebase Firestore 실시간 동기화 설정
+    // 3. 상태 관리 및 3중 영구 저장 (IndexedDB + localStorage + Firebase Firestore)
     // =========================================================================
     const urlParams = new URLSearchParams(window.location.search);
-    let currentBoardId = (urlParams.get("board") || "public-main-board").replace(/[^a-zA-Z0-9_-]/g, "");
+
+    function resolveInitialBoardId() {
+      const fromUrl = (urlParams.get("board") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+      if (fromUrl) return fromUrl;
+      try {
+        const lastUsed = (localStorage.getItem("signage_last_board_id") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+        if (lastUsed) return lastUsed;
+      } catch (e) {}
+      return "main-board";
+    }
+
+    let currentBoardId = resolveInitialBoardId();
+    try {
+      localStorage.setItem("signage_last_board_id", currentBoardId);
+    } catch (e) {}
+
     let shouldAutoOpenEdit = urlParams.get("edit") === "1" || urlParams.get("edit") === "true";
     let hasAutoOpenedEdit = false;
+    let hasLocalSavedData = false;
     let boardState = getDefaultBoardData();
     let draftState = null;
 
@@ -844,10 +882,63 @@
     let currentUser = null;
     let unsubscribeSnapshot = null;
 
-    // App ID 확인
     const appId = typeof __app_id !== "undefined" ? __app_id : "digital-signage-app";
 
-    // 로컬 스토리지 안전 접근 헬퍼 (새로고침 시 PIN 및 보드 상태 즉시 복원)
+    // IndexedDB 1차 로컬 영구 저장소 (대용량 이미지 DataURL 영구 보관)
+    const IDB_NAME = "DigitalSignageDB";
+    const IDB_STORE = "boards";
+
+    function openSignageIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB not supported"));
+          return;
+        }
+        const request = indexedDB.open(IDB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(IDB_STORE)) {
+            idb.createObjectStore(IDB_STORE, { keyPath: "boardId" });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function loadFromIDB(boardId) {
+      try {
+        const idb = await openSignageIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get(boardId);
+          req.onsuccess = () => resolve(req.result ? req.result.data : null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        console.warn("IndexedDB load skipped:", e);
+        return null;
+      }
+    }
+
+    async function saveToIDB(boardId, state) {
+      try {
+        const idb = await openSignageIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.put({ boardId, data: state, updatedAt: state.updatedAt || Date.now() });
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        console.warn("IndexedDB save failed:", e);
+        return false;
+      }
+    }
+
+    // localStorage 2차 보조 저장소 (PIN, 최근 보드 ID, 경량 메타데이터)
     function loadLocalPin(boardId) {
       try {
         return (localStorage.getItem(`signage_pin_${boardId}`) || "").trim();
@@ -869,39 +960,64 @@
       }
     }
 
-    function loadLocalBoardState(boardId) {
+    function loadLocalMeta(boardId) {
       try {
-        const raw = localStorage.getItem(`signage_board_${boardId}`);
-        const savedPin = loadLocalPin(boardId);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const merged = { ...getDefaultBoardData(), ...parsed };
-          if (!merged.adminPin && savedPin) merged.adminPin = savedPin;
-          return merged;
-        }
-        if (savedPin) {
-          return { ...getDefaultBoardData(), adminPin: savedPin };
-        }
+        const raw = localStorage.getItem(`signage_meta_${boardId}`);
+        return raw ? JSON.parse(raw) : null;
       } catch (e) {
-        console.warn("Local board load skipped:", e);
-      }
-      return null;
-    }
-
-    function saveLocalBoardState(boardId, state) {
-      try {
-        localStorage.setItem(`signage_board_${boardId}`, JSON.stringify(state));
-        saveLocalPin(boardId, state.adminPin || "");
-      } catch (e) {
-        console.warn("Local board save skipped (quota or sandbox):", e);
-        saveLocalPin(boardId, state.adminPin || "");
+        return null;
       }
     }
 
-    // 페이지 로드 직후 로컬 상태 즉시 복원
-    const initialLocal = loadLocalBoardState(currentBoardId);
-    if (initialLocal) {
-      boardState = initialLocal;
+    function saveLocalMeta(boardId, state) {
+      try {
+        localStorage.setItem("signage_last_board_id", boardId);
+        saveLocalPin(boardId, state.adminPin || "");
+        const meta = {
+          boardTitle: state.boardTitle,
+          adminPin: state.adminPin || "",
+          bgTheme: state.bgTheme,
+          bgSpeed: state.bgSpeed,
+          slideInterval: state.slideInterval,
+          slideEffect: state.slideEffect,
+          showSubLabels: state.showSubLabels,
+          updatedAt: state.updatedAt || Date.now()
+        };
+        localStorage.setItem(`signage_meta_${boardId}`, JSON.stringify(meta));
+      } catch (e) {
+        console.warn("Local meta save skipped:", e);
+      }
+    }
+
+    // 로컬(IndexedDB -> localStorage) 우선 복원
+    async function hydrateLocalState(boardId) {
+      const idbData = await loadFromIDB(boardId);
+      const localMeta = loadLocalMeta(boardId);
+      const localPin = loadLocalPin(boardId);
+
+      if (idbData) {
+        const merged = { ...getDefaultBoardData(), ...idbData };
+        if (!merged.adminPin && localPin) merged.adminPin = localPin;
+        boardState = merged;
+        hasLocalSavedData = true;
+      } else if (localMeta) {
+        const merged = { ...getDefaultBoardData(), ...localMeta };
+        if (!merged.adminPin && localPin) merged.adminPin = localPin;
+        boardState = merged;
+        hasLocalSavedData = true;
+      } else {
+        const def = getDefaultBoardData();
+        if (localPin) def.adminPin = localPin;
+        boardState = def;
+        hasLocalSavedData = Boolean(localPin);
+      }
+    }
+
+    async function persistLocalState(boardId, state) {
+      const idbOk = await saveToIDB(boardId, state);
+      saveLocalMeta(boardId, state);
+      hasLocalSavedData = true;
+      return idbOk;
     }
 
     // 상단 실시간 동기화 LED 상태 업데이트 (초록: 연결됨, 노랑: 동기화 중, 회색: 오프라인)
@@ -919,7 +1035,7 @@
     async function initCloudSync() {
       try {
         if (typeof __firebase_config === "undefined") {
-          updateSyncStatus("offline", "로컬 세션 모드");
+          updateSyncStatus("offline");
           renderAll();
           checkAutoOpenEdit();
           return;
@@ -938,7 +1054,7 @@
         subscribeToBoard(currentBoardId);
       } catch (err) {
         console.error("Cloud sync init error:", err);
-        updateSyncStatus("offline", "로컬 모드 (연결 대기)");
+        updateSyncStatus("offline");
         renderAll();
         checkAutoOpenEdit();
       }
@@ -951,7 +1067,25 @@
       }
     }
 
-    // 공용 보드 문서 실시간 구독 (/artifacts/{appId}/public/data/signage_boards/{boardId})
+    // Firestore 분할 저장 구조에서 개별 포스터 문서 읽기
+    async function fetchCloudItems(boardId, ids) {
+      if (!db || !Array.isArray(ids) || ids.length === 0) return [];
+      const results = await Promise.all(
+        ids.map(async (itemId) => {
+          try {
+            const itemRef = doc(db, "artifacts", appId, "public", "data", "signage_items", `${boardId}__${itemId}`);
+            const itemSnap = await getDoc(itemRef);
+            return itemSnap.exists() ? itemSnap.data() : null;
+          } catch (e) {
+            console.warn("Item fetch failed:", itemId, e);
+            return null;
+          }
+        })
+      );
+      return results.filter(Boolean);
+    }
+
+    // 공용 보드 문서 실시간 구독
     function subscribeToBoard(boardId) {
       if (!db || !currentUser) {
         renderAll();
@@ -961,76 +1095,158 @@
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
       }
-      updateSyncStatus("syncing", `채널 동기화 중 (${boardId})`);
+      updateSyncStatus("syncing");
 
       const docRef = doc(db, "artifacts", appId, "public", "data", "signage_boards", boardId);
       unsubscribeSnapshot = onSnapshot(
         docRef,
         async (snap) => {
           if (snap.exists()) {
-            const remoteData = snap.data();
-            if (remoteData && remoteData.payload) {
-              try {
-                const parsed = JSON.parse(remoteData.payload);
-                const localPin = loadLocalPin(boardId);
-                const merged = { ...getDefaultBoardData(), ...parsed };
-                // 원격 데이터에 adminPin이 비어 있어도 기존 로컬 PIN이 초기화되지 않도록 안전 병합
-                if (!merged.adminPin && localPin) {
-                  merged.adminPin = localPin;
-                }
-                boardState = merged;
-                saveLocalBoardState(boardId, boardState);
-                renderAll();
-                updateSyncStatus("online", `실시간 동기화됨 · ${boardId}`);
-                checkAutoOpenEdit();
-              } catch (e) {
-                console.error("Payload parse error:", e);
+            const remoteMeta = snap.data();
+            const remoteUpdatedAt = Number(remoteMeta.updatedAt) || 0;
+            const localUpdatedAt = Number(boardState.updatedAt) || 0;
+
+            if (hasLocalSavedData && localUpdatedAt > remoteUpdatedAt) {
+              updateSyncStatus("online");
+              checkAutoOpenEdit();
+              return;
+            }
+
+            try {
+              let merged = null;
+              if (remoteMeta.version === 2) {
+                const [mainSlides, subPosters] = await Promise.all([
+                  fetchCloudItems(boardId, remoteMeta.mainSlideIds || []),
+                  fetchCloudItems(boardId, remoteMeta.subPosterIds || [])
+                ]);
+                merged = {
+                  ...getDefaultBoardData(),
+                  boardTitle: remoteMeta.boardTitle || "캠퍼스 통합 전자게시판",
+                  adminPin: remoteMeta.adminPin || "",
+                  bgTheme: remoteMeta.bgTheme || "midnight-aurora",
+                  bgSpeed: remoteMeta.bgSpeed || "normal",
+                  slideInterval: remoteMeta.slideInterval || 4,
+                  slideEffect: remoteMeta.slideEffect || "fade",
+                  showSubLabels: remoteMeta.showSubLabels !== false,
+                  updatedAt: remoteUpdatedAt,
+                  mainSlides: mainSlides.length > 0 ? mainSlides : boardState.mainSlides,
+                  subPosters: Array.isArray(remoteMeta.subPosterIds) ? subPosters : boardState.subPosters
+                };
+              } else if (remoteMeta.payload) {
+                const parsed = JSON.parse(remoteMeta.payload);
+                merged = { ...getDefaultBoardData(), ...parsed, updatedAt: remoteUpdatedAt };
               }
+
+              if (merged) {
+                const localPin = loadLocalPin(boardId);
+                if (!merged.adminPin && localPin) merged.adminPin = localPin;
+                boardState = merged;
+                await persistLocalState(boardId, boardState);
+                renderAll();
+                updateSyncStatus("online");
+                checkAutoOpenEdit();
+              }
+            } catch (e) {
+              console.error("Remote merge error:", e);
             }
           } else {
-            // 최초 접속 시 현재 로컬 상태(설정된 PIN 포함)를 유지한 채 클라우드에 시드 저장
+            if (!hasLocalSavedData) {
+              boardState.updatedAt = Date.now();
+            }
             await pushBoardToCloud(boardState, true);
             renderAll();
-            updateSyncStatus("online", `새 보드 생성됨 · ${boardId}`);
+            updateSyncStatus("online");
             checkAutoOpenEdit();
           }
         },
         (error) => {
           console.error("Snapshot listener error:", error);
-          updateSyncStatus("offline", "동기화 권한 확인 필요");
+          updateSyncStatus("offline");
           renderAll();
           checkAutoOpenEdit();
         }
       );
     }
 
-    // 클라우드에 현재 보드 상태 저장
+    // 3중 영구 저장 실행 (IndexedDB + localStorage + Firestore 분할 저장)
     async function pushBoardToCloud(stateToSave, silent = false) {
-      saveLocalBoardState(currentBoardId, stateToSave);
+      stateToSave.updatedAt = Date.now();
+      const idbSaved = await persistLocalState(currentBoardId, stateToSave);
+
       if (!db || !currentUser) {
-        if (!silent) showToast("현재 화면에 즉시 반영되었습니다.", "success");
+        if (!silent) {
+          showToast(
+            idbSaved
+              ? "기기에 영구 저장되었습니다. 새로고침해도 유지됩니다."
+              : "현재 화면에 반영되었습니다. (브라우저 저장 공간 확인 필요)",
+            idbSaved ? "success" : "error"
+          );
+        }
         return;
       }
+
       try {
-        updateSyncStatus("syncing", "클라우드 저장 중...");
-        const docRef = doc(db, "artifacts", appId, "public", "data", "signage_boards", currentBoardId);
-        await setDoc(docRef, {
-          payload: JSON.stringify(stateToSave),
+        updateSyncStatus("syncing");
+        const mainSlides = stateToSave.mainSlides || [];
+        const subPosters = stateToSave.subPosters || [];
+
+        await Promise.all([
+          ...mainSlides.map((slide) => {
+            const itemRef = doc(db, "artifacts", appId, "public", "data", "signage_items", `${currentBoardId}__${slide.id}`);
+            return setDoc(itemRef, {
+              id: slide.id,
+              badge: slide.badge || "",
+              title: slide.title || "",
+              imageUrl: slide.imageUrl || ""
+            });
+          }),
+          ...subPosters.map((poster) => {
+            const itemRef = doc(db, "artifacts", appId, "public", "data", "signage_items", `${currentBoardId}__${poster.id}`);
+            return setDoc(itemRef, {
+              id: poster.id,
+              active: poster.active !== false,
+              badge: poster.badge || "",
+              title: poster.title || "",
+              imageUrl: poster.imageUrl || ""
+            });
+          })
+        ]);
+
+        const boardRef = doc(db, "artifacts", appId, "public", "data", "signage_boards", currentBoardId);
+        await setDoc(boardRef, {
+          version: 2,
+          boardTitle: stateToSave.boardTitle || "캠퍼스 통합 전자게시판",
           adminPin: (stateToSave.adminPin || "").trim(),
-          updatedAt: Date.now()
+          bgTheme: stateToSave.bgTheme || "midnight-aurora",
+          bgSpeed: stateToSave.bgSpeed || "normal",
+          slideInterval: stateToSave.slideInterval || 4,
+          slideEffect: stateToSave.slideEffect || "fade",
+          showSubLabels: stateToSave.showSubLabels !== false,
+          mainSlideIds: mainSlides.map((s) => s.id),
+          subPosterIds: subPosters.map((p) => p.id),
+          updatedAt: stateToSave.updatedAt
         });
-        updateSyncStatus("online", `실시간 동기화됨 · ${currentBoardId}`);
-        if (!silent) showToast("저장 완료! 연결된 모든 게시판 화면에 즉시 반영됩니다.", "success");
+
+        updateSyncStatus("online");
+        if (!silent) showToast("저장 완료! 로컬 및 클라우드에 영구 저장되어 모든 화면에 반영됩니다.", "success");
       } catch (err) {
         console.error("Cloud save error:", err);
-        showToast("클라우드 저장 중 오류가 발생했습니다. 로컬에는 안전하게 저장되었습니다.", "error");
+        updateSyncStatus("offline");
+        if (!silent) {
+          showToast(
+            idbSaved
+              ? "클라우드 동기화는 실패했으나, 현재 기기(IndexedDB)에 안전하게 영구 저장되었습니다."
+              : "저장 중 오류가 발생했습니다. 이미지 용량을 확인해 주세요.",
+            "error"
+          );
+        }
       }
     }
 
     // =========================================================================
-    // 4. 이미지 파일 자동 리사이즈 및 압축 유틸리티 (Firestore 1MB 제한 최적화)
+    // 4. 이미지 파일 자동 리사이즈 및 고효율 압축 유틸리티
     // =========================================================================
-    function compressImageFile(file, maxWidth = 810, maxHeight = 1012, quality = 0.78) {
+    function compressImageFile(file, maxWidth = 720, maxHeight = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1051,9 +1267,13 @@
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, width, height);
 
-            // WebP 또는 JPEG 압축으로 용량 대폭 절감
-            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve(compressedDataUrl);
+            let currentQuality = quality;
+            let dataUrl = canvas.toDataURL("image/jpeg", currentQuality);
+            while (dataUrl.length > 380000 && currentQuality > 0.35) {
+              currentQuality = Math.max(0.35, currentQuality - 0.12);
+              dataUrl = canvas.toDataURL("image/jpeg", currentQuality);
+            }
+            resolve(dataUrl);
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -1064,37 +1284,31 @@
     }
 
     // =========================================================================
-    // 5. 메인 화면 렌더링 (좌측 4:5 슬라이더 + 우측 6~8개 4:5 그리드)
+    // 5. 메인 화면 렌더링 (배경 모션 + 좌측 4:5 슬라이더 + 우측 자동 반응형 그리드)
     // =========================================================================
-    function applyBackgroundTheme(theme, speed) {
-      const bgLayer = document.getElementById("pageBgLayer");
-      if (!bgLayer) return;
-      bgLayer.setAttribute("data-bg-theme", theme || "midnight-aurora");
-      bgLayer.setAttribute("data-bg-speed", speed || "normal");
-    }
-
-    function previewBackgroundSettings() {
-      const themeEl = document.getElementById("inputBgTheme");
-      const speedEl = document.getElementById("inputBgSpeed");
-      if (!themeEl || !speedEl) return;
-      if (draftState) {
-        draftState.bgTheme = themeEl.value;
-        draftState.bgSpeed = speedEl.value;
-      }
-      applyBackgroundTheme(themeEl.value, speedEl.value);
+    function applyBackgroundMotion(theme, speed) {
+      const bgEl = document.getElementById("auroraBackground");
+      if (!bgEl) return;
+      bgEl.dataset.theme = theme || "midnight-aurora";
+      bgEl.dataset.speed = speed || "normal";
     }
 
     function renderAll() {
-      document.getElementById("boardTitleDisplay").textContent = boardState.boardTitle || "SMART DIGITAL SIGNAGE";
-      applyBackgroundTheme(boardState.bgTheme || "midnight-aurora", boardState.bgSpeed || "normal");
+      const titleEl = document.getElementById("boardTitleDisplay");
+      if (titleEl) {
+        titleEl.textContent = boardState.boardTitle || "캠퍼스 통합 전자게시판";
+      }
+      applyBackgroundMotion(boardState.bgTheme, boardState.bgSpeed);
       renderMainSlider();
       renderSubPostersGrid();
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     function renderMainSlider() {
       const container = document.getElementById("mainSlidesContainer");
       const indicators = document.getElementById("mainSlideIndicators");
+      if (!container || !indicators) return;
+
       const slides = boardState.mainSlides && boardState.mainSlides.length > 0
         ? boardState.mainSlides
         : getDefaultBoardData().mainSlides;
@@ -1121,7 +1335,7 @@
       indicators.innerHTML = slides.map((_, idx) => `
         <div
           class="h-2 rounded-full transition-all duration-500 ease-out ${
-            idx === currentSlideIndex ? "w-10 bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.8)]" : "w-2.5 bg-white/35"
+            idx === currentSlideIndex ? "w-10 bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.85)]" : "w-2.5 bg-white/35"
           }"
         ></div>
       `).join("");
@@ -1172,7 +1386,7 @@
       indicatorEls.forEach((el, idx) => {
         el.className = `h-2 rounded-full transition-all duration-500 ease-out ${
           idx === currentSlideIndex
-            ? "w-10 bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.8)]"
+            ? "w-10 bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.85)]"
             : "w-2.5 bg-white/35"
         }`;
       });
@@ -1205,7 +1419,7 @@
       }, intervalSec * 1000);
     }
 
-    // 우측 고정 포스터 그리드 렌더링 (등록된 개수에 따른 자동 반응형 행/열 계산, 호버 효과 없음)
+    // 우측 고정 포스터 자동 반응형 행/열 계산
     function getAutoGridDimensions(count) {
       if (count <= 1) return { cols: 1, rows: 1 };
       if (count === 2) return { cols: 2, rows: 1 };
@@ -1223,6 +1437,8 @@
 
     function renderSubPostersGrid() {
       const grid = document.getElementById("subPostersGrid");
+      if (!grid) return;
+
       const posters = (boardState.subPosters || []).filter((item) => item && item.active !== false);
       const count = posters.length;
 
@@ -1230,10 +1446,10 @@
         grid.style.gridTemplateColumns = "1fr";
         grid.style.gridTemplateRows = "1fr";
         grid.innerHTML = `
-          <div class="w-full h-full rounded-2xl border border-dashed border-white/10 bg-white/[0.02] flex flex-col items-center justify-center text-slate-500 p-6 text-center">
+          <div class="w-full h-full rounded-2xl border border-dashed border-white/15 bg-white/[0.03] flex flex-col items-center justify-center text-slate-400 p-6 text-center pointer-events-none">
             <i data-lucide="image" class="w-10 h-10 mb-2 opacity-40"></i>
             <p class="text-sm font-medium">등록된 고정 포스터가 없습니다.</p>
-            <p class="text-xs text-slate-600 mt-1">편집기(E)에서 포스터를 추가하면 자동으로 배치됩니다.</p>
+            <p class="text-xs text-slate-500 mt-1">배경을 클릭해 편집기에서 포스터를 추가하세요.</p>
           </div>
         `;
         return;
@@ -1244,10 +1460,7 @@
       grid.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
 
       grid.innerHTML = posters.map((item, idx) => `
-        <div
-          onclick="handleSubPosterClick(event, ${idx})"
-          class="poster-item-surface relative h-full max-h-full max-w-full aspect-poster rounded-xl overflow-hidden board-glass ${item.linkUrl && item.linkUrl.trim() ? "cursor-pointer" : ""}"
-        >
+        <div class="poster-item-surface relative h-full max-h-full max-w-full aspect-poster rounded-xl overflow-hidden board-glass">
           <img
             src="${item.imageUrl}"
             alt="${escapeHtml(item.title || `포스터 ${idx + 1}`)}"
@@ -1264,64 +1477,40 @@
       `).join("");
     }
 
-    // 포스터 클릭 시 설정된 URL로 접속 (배경 클릭 편집 진입과 충돌 방지)
-    function normalizeExternalUrl(rawUrl) {
-      const trimmed = (rawUrl || "").trim();
-      if (!trimmed) return "";
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return "https://" + trimmed;
-    }
-
-    function openPosterLink(rawUrl) {
-      const url = normalizeExternalUrl(rawUrl);
-      if (!url) return;
-      try {
-        window.open(url, "_blank", "noopener,noreferrer");
-      } catch (err) {
-        console.error("Failed to open poster URL:", err);
-        showToast("연결된 URL을 열 수 없습니다.", "error");
-      }
-    }
-
-    function handleMainPosterClick(event) {
-      event.stopPropagation();
-      const slides = boardState.mainSlides && boardState.mainSlides.length > 0
-        ? boardState.mainSlides
-        : getDefaultBoardData().mainSlides;
-      const current = slides[currentSlideIndex];
-      if (!current) return;
-
-      // 전용 이동 URL 우선, 없으면 이미지 URL이 외부 웹주소인 경우 fallback 확인
-      if (current.linkUrl && current.linkUrl.trim()) {
-        openPosterLink(current.linkUrl);
-      } else if (current.imageUrl && /^https?:\/\//i.test(current.imageUrl.trim())) {
-        openPosterLink(current.imageUrl);
-      }
-    }
-
-    function handleSubPosterClick(event, idx) {
-      event.stopPropagation();
-      const posters = (boardState.subPosters || []).filter((item) => item && item.active !== false);
-      const item = posters[idx];
-      if (!item) return;
-
-      // 전용 이동 URL 우선, 없으면 이미지 URL이 외부 웹주소인 경우 fallback 확인
-      if (item.linkUrl && item.linkUrl.trim()) {
-        openPosterLink(item.linkUrl);
-      } else if (item.imageUrl && /^https?:\/\//i.test(item.imageUrl.trim())) {
-        openPosterLink(item.imageUrl);
-      }
-    }
-
     // =========================================================================
-    // 6. 편집 관리자 모달, PIN 인증 (10초 자동 닫힘), 이미지 업로드, 채널 공유 및 백업 로직
+    // 6. 편집 관리자 모달, PIN 인증 (10초 자동 종료), 업로드, 채널 공유 및 백업
     // =========================================================================
     function openEditModalDirect() {
       draftState = JSON.parse(JSON.stringify(boardState));
       populateEditorUI();
       switchTab("mainSlider");
       document.getElementById("editModal").classList.remove("hidden");
-      lucide.createIcons();
+      safeCreateIcons();
+    }
+
+    function openEditModal() {
+      const configuredPin = (boardState.adminPin || loadLocalPin(currentBoardId) || "").trim();
+      if (configuredPin) {
+        const pinInput = document.getElementById("pinVerifyInput");
+        pinInput.value = "";
+        document.getElementById("pinModal").classList.remove("hidden");
+        startPinAutoCloseTimer();
+        setTimeout(() => pinInput.focus(), 50);
+        safeCreateIcons();
+      } else {
+        openEditModalDirect();
+      }
+    }
+
+    function updatePinCountdownUI() {
+      const badge = document.getElementById("pinCountdownBadge");
+      const bar = document.getElementById("pinCountdownBar");
+      if (badge) {
+        badge.textContent = `${pinRemainingSeconds}초 후 종료`;
+      }
+      if (bar) {
+        bar.style.width = `${Math.max(0, (pinRemainingSeconds / 10) * 100)}%`;
+      }
     }
 
     function clearPinAutoCloseTimer() {
@@ -1331,22 +1520,10 @@
       }
     }
 
-    function updatePinCountdownUI() {
-      const badge = document.getElementById("pinCountdownBadge");
-      const bar = document.getElementById("pinCountdownBar");
-      if (badge) {
-        badge.textContent = `${pinRemainingSeconds}초 후 자동 닫힘`;
-      }
-      if (bar) {
-        bar.style.width = `${Math.max(0, (pinRemainingSeconds / 10) * 100)}%`;
-      }
-    }
-
     function startPinAutoCloseTimer() {
       clearPinAutoCloseTimer();
       pinRemainingSeconds = 10;
       updatePinCountdownUI();
-
       pinAutoCloseInterval = setInterval(() => {
         pinRemainingSeconds -= 1;
         updatePinCountdownUI();
@@ -1357,21 +1534,9 @@
     }
 
     function resetPinAutoCloseTimer() {
-      if (document.getElementById("pinModal").classList.contains("hidden")) return;
-      startPinAutoCloseTimer();
-    }
-
-    function openEditModal() {
-      const configuredPin = (boardState.adminPin || "").trim();
-      if (configuredPin) {
-        const pinInput = document.getElementById("pinVerifyInput");
-        pinInput.value = "";
-        document.getElementById("pinModal").classList.remove("hidden");
+      const modal = document.getElementById("pinModal");
+      if (modal && !modal.classList.contains("hidden")) {
         startPinAutoCloseTimer();
-        setTimeout(() => pinInput.focus(), 50);
-        lucide.createIcons();
-      } else {
-        openEditModalDirect();
       }
     }
 
@@ -1382,7 +1547,7 @@
 
     function verifyPinAndOpen() {
       const entered = (document.getElementById("pinVerifyInput").value || "").trim();
-      const configuredPin = (boardState.adminPin || "").trim();
+      const configuredPin = (boardState.adminPin || loadLocalPin(currentBoardId) || "").trim();
       if (entered === configuredPin) {
         closePinModal();
         openEditModalDirect();
@@ -1395,47 +1560,11 @@
       }
     }
 
-    function updatePinStatusBadge() {
-      const badge = document.getElementById("pinStatusBadge");
-      if (!badge) return;
-      const activePin = ((draftState && draftState.adminPin) || boardState.adminPin || "").trim();
-      if (activePin) {
-        badge.textContent = "🔒 PIN 잠금 활성화됨";
-        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40";
-      } else {
-        badge.textContent = "🔓 PIN 미설정";
-        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10";
-      }
-    }
-
-    async function savePinImmediately() {
-      const pinVal = (document.getElementById("inputAdminPin").value || "").trim();
-      if (!pinVal) {
-        showToast("설정할 PIN 번호를 입력해 주세요.", "error");
-        return;
-      }
-      if (draftState) draftState.adminPin = pinVal;
-      boardState.adminPin = pinVal;
-      saveLocalPin(currentBoardId, pinVal);
-      updatePinStatusBadge();
-      await pushBoardToCloud(boardState, true);
-      showToast("PIN 번호가 영구 저장되었습니다.", "success");
-    }
-
-    async function clearPinImmediately() {
-      document.getElementById("inputAdminPin").value = "";
-      if (draftState) draftState.adminPin = "";
-      boardState.adminPin = "";
-      saveLocalPin(currentBoardId, "");
-      updatePinStatusBadge();
-      await pushBoardToCloud(boardState, true);
-      showToast("PIN 잠금이 해제되었습니다.", "info");
-    }
-
     function closeEditModal() {
-      applyBackgroundTheme(boardState.bgTheme || "midnight-aurora", boardState.bgSpeed || "normal");
       document.getElementById("editModal").classList.add("hidden");
       document.getElementById("resetConfirmModal").classList.add("hidden");
+      // 미리보기 중 취소한 경우 기존 저장된 배경 설정 복원
+      applyBackgroundMotion(boardState.bgTheme, boardState.bgSpeed);
     }
 
     function switchTab(tabName) {
@@ -1454,8 +1583,32 @@
       });
       if (tabName === "syncSettings") {
         updateShareUrlDisplay();
+        updatePinStatusBadge();
       }
-      lucide.createIcons();
+      safeCreateIcons();
+    }
+
+    function updatePinStatusBadge() {
+      const badge = document.getElementById("pinStatusBadge");
+      if (!badge) return;
+      const pin = (boardState.adminPin || loadLocalPin(currentBoardId) || "").trim();
+      if (pin) {
+        badge.textContent = "🔒 PIN 잠금 활성화됨";
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35";
+      } else {
+        badge.textContent = "🔓 PIN 미설정";
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10";
+      }
+    }
+
+    function previewBackgroundSettings() {
+      const theme = document.getElementById("inputBgTheme").value || "midnight-aurora";
+      const speed = document.getElementById("inputBgSpeed").value || "normal";
+      if (draftState) {
+        draftState.bgTheme = theme;
+        draftState.bgSpeed = speed;
+      }
+      applyBackgroundMotion(theme, speed);
     }
 
     function populateEditorUI() {
@@ -1475,7 +1628,31 @@
       updateShareUrlDisplay();
     }
 
-    // 좌측 순환 포스터 에디터 목록 렌더링
+    async function savePinImmediately() {
+      const newPin = (document.getElementById("inputAdminPin").value || "").trim();
+      if (!newPin) {
+        showToast("설정할 PIN 번호를 먼저 입력해 주세요.", "error");
+        return;
+      }
+      if (draftState) draftState.adminPin = newPin;
+      boardState.adminPin = newPin;
+      saveLocalPin(currentBoardId, newPin);
+      updatePinStatusBadge();
+      await pushBoardToCloud(boardState, true);
+      showToast("PIN 번호가 영구 저장되었습니다. 새로고침 후에도 유지됩니다.", "success");
+    }
+
+    async function clearPinImmediately() {
+      document.getElementById("inputAdminPin").value = "";
+      if (draftState) draftState.adminPin = "";
+      boardState.adminPin = "";
+      saveLocalPin(currentBoardId, "");
+      updatePinStatusBadge();
+      await pushBoardToCloud(boardState, true);
+      showToast("PIN 잠금이 해제되었습니다.", "success");
+    }
+
+    // 좌측 순환 포스터 에디터 목록 렌더링 (URL 입력 옵션 제거, 파일 업로드 및 드래그앤드롭 전용)
     function renderMainSlideEditor() {
       const listEl = document.getElementById("mainSlideEditorList");
       if (!listEl || !draftState) return;
@@ -1493,12 +1670,18 @@
       listEl.innerHTML = slides.map((slide, idx) => `
         <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 flex gap-4">
           <div class="w-24 sm:w-28 shrink-0 flex flex-col gap-2">
-            <div class="w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10">
-              <img src="${slide.imageUrl}" alt="미리보기" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover" />
+            <div
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleMainDrop(${idx}, event)"
+              class="w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10 transition-colors"
+              title="이미지를 여기로 드래그하여 교체할 수 있습니다"
+            >
+              <img src="${slide.imageUrl}" alt="미리보기" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover pointer-events-none" />
             </div>
             <label class="w-full py-1.5 px-2 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-300 text-[11px] font-bold text-center cursor-pointer transition-all flex items-center justify-center gap-1">
               <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-              <span>사진 교체</span>
+              <span>사진 업로드</span>
               <input type="file" accept="image/*" onchange="uploadMainSlideImage(${idx}, event)" class="hidden" />
             </label>
           </div>
@@ -1528,20 +1711,13 @@
                 <label class="block text-[11px] text-slate-400 mb-0.5">대제목 (하단 메인 타이틀)</label>
                 <input type="text" value="${escapeHtml(slide.title || "")}" oninput="updateMainSlideField(${idx}, 'title', this.value)" placeholder="포스터 안내 제목 입력" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/10 text-xs text-white focus:outline-none focus:border-indigo-500" />
               </div>
-              <div>
-                <label class="block text-[11px] text-emerald-300 mb-0.5">포스터 클릭 시 이동할 URL (선택)</label>
-                <input type="text" value="${escapeHtml(slide.linkUrl || "")}" oninput="updateMainSlideField(${idx}, 'linkUrl', this.value)" placeholder="https://example.com (클릭 시 새 창 열림)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/25 text-[11px] text-emerald-200 focus:outline-none focus:border-emerald-400" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-0.5">또는 이미지 URL 직접 입력</label>
-                <input type="text" value="${slide.imageUrl && slide.imageUrl.startsWith("data:") ? "" : escapeHtml(slide.imageUrl || "")}" onchange="updateMainSlideField(${idx}, 'imageUrl', this.value, true)" placeholder="https://... (직접 파일 업로드 시 비워둠)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-slate-300 focus:outline-none focus:border-indigo-500" />
-              </div>
+              <p class="text-[10px] text-slate-500">💡 이미지를 썸네일에 드래그앤드롭하거나 '사진 업로드' 버튼을 눌러 교체하세요.</p>
             </div>
           </div>
         </div>
       `).join("");
 
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     function addMainSlideItem() {
@@ -1551,13 +1727,12 @@
         id: "m_" + Date.now(),
         badge: "NEW NOTICE",
         title: `새 순환 포스터 ${newNum}`,
-        linkUrl: "",
         imageUrl: createPosterSvgDataUrl({
           bg1: "#1e293b", bg2: "#0f172a", accent: "#6366f1",
           badge: "NEW POSTER",
           titleLine1: `새 순환 포스터 #${newNum}`,
           titleLine2: "이미지를 교체하세요",
-          subtitle: "편집기에서 사진 교체 버튼을 눌러 업로드",
+          subtitle: "편집기에서 사진 업로드 버튼을 눌러 교체",
           dateText: "1080 × 1350 (4:5 비율 권장)",
           footerText: "전자 게시판 안내",
           patternType: "circles"
@@ -1566,19 +1741,16 @@
       renderMainSlideEditor();
     }
 
-    function updateMainSlideField(idx, field, value, shouldRerender = false) {
+    function updateMainSlideField(idx, field, value) {
       if (!draftState || !draftState.mainSlides[idx]) return;
-      if (field === "imageUrl" && !value.trim()) return;
       draftState.mainSlides[idx][field] = value;
-      if (shouldRerender) renderMainSlideEditor();
     }
 
-    async function uploadMainSlideImage(idx, event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file || !draftState || !draftState.mainSlides[idx]) return;
+    async function processMainSlideFile(idx, file) {
+      if (!file || !file.type.startsWith("image/") || !draftState || !draftState.mainSlides[idx]) return;
       try {
         showToast("이미지를 최적화 압축 중입니다...", "info");
-        const compressed = await compressImageFile(file, 810, 1012, 0.78);
+        const compressed = await compressImageFile(file, 720, 900, 0.72);
         draftState.mainSlides[idx].imageUrl = compressed;
         renderMainSlideEditor();
         showToast("순환 포스터 이미지가 교체되었습니다. 저장 버튼을 눌러 반영하세요.", "success");
@@ -1586,6 +1758,27 @@
         console.error(err);
         showToast("이미지 처리 중 오류가 발생했습니다.", "error");
       }
+    }
+
+    async function uploadMainSlideImage(idx, event) {
+      const file = event.target.files && event.target.files[0];
+      await processMainSlideFile(idx, file);
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add("border-indigo-400", "ring-2", "ring-indigo-400/50");
+    }
+
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove("border-indigo-400", "ring-2", "ring-indigo-400/50");
+    }
+
+    async function handleMainDrop(idx, event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("border-indigo-400", "ring-2", "ring-indigo-400/50");
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      await processMainSlideFile(idx, file);
     }
 
     function moveMainSlide(idx, delta) {
@@ -1607,7 +1800,7 @@
       renderMainSlideEditor();
     }
 
-    // 우측 고정 포스터 에디터 목록 렌더링
+    // 우측 고정 포스터 에디터 목록 렌더링 (URL 입력 옵션 제거)
     function renderSubPosterEditor() {
       const listEl = document.getElementById("subPostersEditorList");
       const countBadge = document.getElementById("subPosterCountBadge");
@@ -1645,8 +1838,14 @@
             </div>
           </div>
 
-          <div class="w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10">
-            <img src="${item.imageUrl}" alt="고정 포스터" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover" />
+          <div
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleSubDrop(${idx}, event)"
+            class="w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10 transition-colors"
+            title="이미지를 여기로 드래그하여 교체할 수 있습니다"
+          >
+            <img src="${item.imageUrl}" alt="고정 포스터" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover pointer-events-none" />
           </div>
 
           <label class="w-full py-1.5 px-2 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-sky-300 text-[11px] font-bold text-center cursor-pointer transition-all flex items-center justify-center gap-1">
@@ -1658,13 +1857,11 @@
           <div class="space-y-1.5">
             <input type="text" value="${escapeHtml(item.badge || "")}" oninput="updateSubPosterField(${idx}, 'badge', this.value)" placeholder="뱃지 (예: 공지)" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-white focus:outline-none focus:border-sky-500" />
             <input type="text" value="${escapeHtml(item.title || "")}" oninput="updateSubPosterField(${idx}, 'title', this.value)" placeholder="포스터 제목" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-white focus:outline-none focus:border-sky-500" />
-            <input type="text" value="${escapeHtml(item.linkUrl || "")}" oninput="updateSubPosterField(${idx}, 'linkUrl', this.value)" placeholder="클릭 시 이동할 웹 URL (https://...)" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-emerald-500/25 text-[10px] text-emerald-200 focus:outline-none focus:border-emerald-400" />
-            <input type="text" value="${item.imageUrl && item.imageUrl.startsWith("data:") ? "" : escapeHtml(item.imageUrl || "")}" onchange="updateSubPosterField(${idx}, 'imageUrl', this.value, true)" placeholder="이미지 URL 직접 입력" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[10px] text-slate-300 focus:outline-none focus:border-sky-500" />
           </div>
         </div>
       `).join("");
 
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     function addSubPosterItem() {
@@ -1675,7 +1872,6 @@
         active: true,
         badge: "안내",
         title: `새 고정 포스터 ${newNum}`,
-        linkUrl: "",
         imageUrl: createPosterSvgDataUrl({
           bg1: "#0f172a", bg2: "#1e1b4b", accent: "#38bdf8",
           badge: "POSTER",
@@ -1690,19 +1886,16 @@
       renderSubPosterEditor();
     }
 
-    function updateSubPosterField(idx, field, value, shouldRerender = false) {
+    function updateSubPosterField(idx, field, value) {
       if (!draftState || !draftState.subPosters[idx]) return;
-      if (field === "imageUrl" && !value.trim()) return;
       draftState.subPosters[idx][field] = value;
-      if (shouldRerender) renderSubPosterEditor();
     }
 
-    async function uploadSubPosterImage(idx, event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file || !draftState || !draftState.subPosters[idx]) return;
+    async function processSubPosterFile(idx, file) {
+      if (!file || !file.type.startsWith("image/") || !draftState || !draftState.subPosters[idx]) return;
       try {
         showToast("고정 포스터 이미지를 최적화 압축 중입니다...", "info");
-        const compressed = await compressImageFile(file, 540, 675, 0.75);
+        const compressed = await compressImageFile(file, 480, 600, 0.72);
         draftState.subPosters[idx].imageUrl = compressed;
         renderSubPosterEditor();
         showToast("이미지가 교체되었습니다. 저장 버튼을 눌러 반영하세요.", "success");
@@ -1710,6 +1903,18 @@
         console.error(err);
         showToast("이미지 처리 중 오류가 발생했습니다.", "error");
       }
+    }
+
+    async function uploadSubPosterImage(idx, event) {
+      const file = event.target.files && event.target.files[0];
+      await processSubPosterFile(idx, file);
+    }
+
+    async function handleSubDrop(idx, event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("border-indigo-400", "ring-2", "ring-indigo-400/50");
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      await processSubPosterFile(idx, file);
     }
 
     function moveSubPoster(idx, delta) {
@@ -1727,7 +1932,7 @@
       renderSubPosterEditor();
     }
 
-    // 편집 내용 최종 저장 및 클라우드 반영
+    // 편집 내용 최종 저장 및 3중 영구 반영
     async function saveAndApplyChanges() {
       if (!draftState) return;
       draftState.slideInterval = Math.max(2, Math.min(60, Number(document.getElementById("inputSlideInterval").value) || 4));
@@ -1770,7 +1975,7 @@
       }
     }
 
-    function switchBoardChannel() {
+    async function switchBoardChannel() {
       const rawId = (document.getElementById("inputBoardId").value || "").trim();
       const sanitized = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
       if (!sanitized) {
@@ -1779,7 +1984,12 @@
       }
       currentBoardId = sanitized;
       document.getElementById("inputBoardId").value = currentBoardId;
-      boardState = loadStateFromLocal(currentBoardId);
+      try {
+        localStorage.setItem("signage_last_board_id", currentBoardId);
+      } catch (e) {}
+
+      hasLocalSavedData = false;
+      await hydrateLocalState(currentBoardId);
 
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
         try {
@@ -1791,7 +2001,9 @@
         }
       }
 
-      updateShareUrlDisplay();
+      draftState = JSON.parse(JSON.stringify(boardState));
+      populateEditorUI();
+      renderAll();
       subscribeToBoard(currentBoardId);
       showToast(`원격 보드 채널이 '${currentBoardId}'(으)로 전환되었습니다.`, "success");
     }
@@ -1856,12 +2068,14 @@
     // 초기 샘플 복원 확인 모달
     function requestResetDefault() {
       document.getElementById("resetConfirmModal").classList.remove("hidden");
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     async function confirmResetDefault() {
       document.getElementById("resetConfirmModal").classList.add("hidden");
+      const currentPin = boardState.adminPin || "";
       draftState = getDefaultBoardData();
+      draftState.adminPin = currentPin;
       boardState = JSON.parse(JSON.stringify(draftState));
       populateEditorUI();
       renderAll();
@@ -1869,7 +2083,7 @@
       showToast("초기 샘플 포스터 상태로 복원되었습니다.", "success");
     }
 
-    // 인라인 HTML 이벤트 핸들러에서 접근할 수 있도록 전역(window) 바인딩
+    // 인라인 HTML 이벤트 핸들러 전역 바인딩
     Object.assign(window, {
       openEditModal,
       closeEditModal,
@@ -1878,17 +2092,19 @@
       resetPinAutoCloseTimer,
       savePinImmediately,
       clearPinImmediately,
-      handleMainPosterClick,
-      handleSubPosterClick,
       switchTab,
       addMainSlideItem,
       updateMainSlideField,
       uploadMainSlideImage,
+      handleDragOver,
+      handleDragLeave,
+      handleMainDrop,
       moveMainSlide,
       removeMainSlide,
       addSubPosterItem,
       updateSubPosterField,
       uploadSubPosterImage,
+      handleSubDrop,
       moveSubPoster,
       removeSubPoster,
       saveAndApplyChanges,
@@ -1898,30 +2114,33 @@
       importBoardJson,
       requestResetDefault,
       confirmResetDefault,
-      previewBackgroundSettings,
-      savePinImmediately,
-      clearPinImmediately
+      previewBackgroundSettings
     });
 
     // =========================================================================
-    // 7. 실시간 시계, 단축키 및 유틸리티
+    // 7. 실시간 시계, 배경 클릭 편집 진입, 단축키 및 유틸리티
     // =========================================================================
     function updateClock() {
       const now = new Date();
       const hours = String(now.getHours()).padStart(2, "0");
       const minutes = String(now.getMinutes()).padStart(2, "0");
       const seconds = String(now.getSeconds()).padStart(2, "0");
+
       const timeEl = document.getElementById("currentTime");
       if (timeEl) {
         timeEl.textContent = `${hours}:${minutes}:${seconds}`;
       }
     }
 
-    // 단축키 'E' 또는 포스터 외 배경 클릭으로 편집 모달 열기
+    function isAnyModalOpen() {
+      return !document.getElementById("editModal").classList.contains("hidden") ||
+             !document.getElementById("pinModal").classList.contains("hidden") ||
+             !document.getElementById("resetConfirmModal").classList.contains("hidden");
+    }
+
+    // 키보드 단축키 ('E' 편집 열기, 좌/우 방향키 슬라이드 이동, ESC 닫기)
     document.addEventListener("keydown", (e) => {
-      const isModalOpen = !document.getElementById("editModal").classList.contains("hidden") ||
-                          !document.getElementById("pinModal").classList.contains("hidden");
-      if (isModalOpen) {
+      if (isAnyModalOpen()) {
         if (e.key === "Escape") {
           closeEditModal();
           closePinModal();
@@ -1937,25 +2156,24 @@
       }
     });
 
-    function handleBackgroundClick(e) {
-      const isAnyModalOpen =
-        !document.getElementById("editModal").classList.contains("hidden") ||
-        !document.getElementById("pinModal").classList.contains("hidden") ||
-        !document.getElementById("resetConfirmModal").classList.contains("hidden");
-      if (isAnyModalOpen) return;
+    // 상단 바 클릭 시 편집 모드 진입
+    document.getElementById("topBar").addEventListener("click", () => {
+      if (!isAnyModalOpen()) {
+        openEditModal();
+      }
+    });
 
-      // 포스터 카드 영역을 클릭한 경우 편집 모드로 진입하지 않음
+    // 포스터가 아닌 배경 빈 공간 클릭 시 편집 모드 진입
+    document.getElementById("signageCanvas").addEventListener("click", (e) => {
+      if (isAnyModalOpen()) return;
       if (e.target.closest(".poster-item-surface")) return;
-
       openEditModal();
-    }
-
-    document.getElementById("topBar").addEventListener("click", handleBackgroundClick);
-    document.getElementById("signageCanvas").addEventListener("click", handleBackgroundClick);
+    });
 
     // 토스트 메시지 출력
     function showToast(message, type = "info") {
       const container = document.getElementById("toastContainer");
+      if (!container) return;
       const toast = document.createElement("div");
       const colorClass =
         type === "success" ? "bg-emerald-950/95 border-emerald-500/40 text-emerald-200" :
@@ -1981,13 +2199,20 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 앱 시작
-    window.addEventListener("DOMContentLoaded", () => {
+    // 앱 시작 (IndexedDB -> localStorage -> Firestore 순으로 안전하게 복원)
+    async function bootSignageApp() {
       updateClock();
       setInterval(updateClock, 1000);
+      await hydrateLocalState(currentBoardId);
       renderAll();
       initCloudSync();
-    });
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", bootSignageApp);
+    } else {
+      bootSignageApp();
+    }
   </script>
 </body>
 </html>
