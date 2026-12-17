@@ -82,43 +82,142 @@
 
     /* 은은한 네온 글로우 & 보드 스타일 */
     .board-glass {
-      background: linear-gradient(145deg, rgba(20, 25, 38, 0.92), rgba(11, 14, 23, 0.96));
+      background: linear-gradient(145deg, rgba(20, 25, 38, 0.88), rgba(11, 14, 23, 0.94));
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    /* 배경 폴백용 일렁이는 그라데이션 */
-    .bg-ambient-fallback {
-      background: linear-gradient(-45deg, #0b1026, #1c1138, #0d243b, #17122b);
-      background-size: 300% 300%;
-      animation: ambientGradientFlow 16s ease infinite;
+    /* ===================================================================== */
+    /* 60fps 풀스크린 애니메이션 메시 / 오로라 그라데이션 모션 배경          */
+    /* ===================================================================== */
+    .aurora-bg-layer {
+      --bg-base: #060913;
+      --orb-1: rgba(99, 102, 241, 0.55);
+      --orb-2: rgba(14, 165, 233, 0.45);
+      --orb-3: rgba(168, 85, 247, 0.42);
+      --orb-4: rgba(16, 185, 129, 0.32);
+      --motion-scale: 1;
+      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.4) 0%, var(--bg-base) 100%);
+      background-color: var(--bg-base);
+      transition: background-color 0.8s ease;
     }
 
-    @keyframes ambientGradientFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    /* 테마 프리셋 */
+    .aurora-bg-layer[data-bg-theme="midnight-aurora"] {
+      --bg-base: #060913;
+      --orb-1: rgba(99, 102, 241, 0.55);
+      --orb-2: rgba(14, 165, 233, 0.45);
+      --orb-3: rgba(168, 85, 247, 0.42);
+      --orb-4: rgba(16, 185, 129, 0.30);
+    }
+    .aurora-bg-layer[data-bg-theme="deep-ocean"] {
+      --bg-base: #040b16;
+      --orb-1: rgba(2, 132, 199, 0.55);
+      --orb-2: rgba(6, 182, 212, 0.45);
+      --orb-3: rgba(30, 64, 175, 0.50);
+      --orb-4: rgba(56, 189, 248, 0.32);
+    }
+    .aurora-bg-layer[data-bg-theme="warm-sunset"] {
+      --bg-base: #12070c;
+      --orb-1: rgba(244, 63, 94, 0.48);
+      --orb-2: rgba(249, 115, 22, 0.42);
+      --orb-3: rgba(168, 85, 247, 0.40);
+      --orb-4: rgba(251, 191, 36, 0.28);
+    }
+    .aurora-bg-layer[data-bg-theme="emerald-mist"] {
+      --bg-base: #04100d;
+      --orb-1: rgba(16, 185, 129, 0.48);
+      --orb-2: rgba(20, 184, 166, 0.42);
+      --orb-3: rgba(6, 95, 70, 0.55);
+      --orb-4: rgba(56, 189, 248, 0.28);
+    }
+    .aurora-bg-layer[data-bg-theme="monochrome-silver"] {
+      --bg-base: #08090c;
+      --orb-1: rgba(148, 163, 184, 0.34);
+      --orb-2: rgba(100, 116, 139, 0.30);
+      --orb-3: rgba(226, 232, 240, 0.22);
+      --orb-4: rgba(71, 85, 105, 0.38);
     }
 
-    /* Pinterest 일렁이는 그라데이션 임베드 전체 화면 배경 스케일링 */
-    .bg-embed-iframe {
+    /* 모션 속도 제어 */
+    .aurora-bg-layer[data-bg-speed="slow"] { --motion-scale: 1.8; }
+    .aurora-bg-layer[data-bg-speed="normal"] { --motion-scale: 1; }
+    .aurora-bg-layer[data-bg-speed="fast"] { --motion-scale: 0.48; }
+    .aurora-bg-layer[data-bg-speed="paused"] .aurora-orb {
+      animation-play-state: paused !important;
+    }
+
+    .aurora-orb {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 345px;
-      height: 295px;
-      border: 0;
-      pointer-events: none;
-      transform: translate(-50%, -50%) scale(6.4);
-      transform-origin: center center;
-      filter: blur(8px) saturate(1.25);
-      opacity: 0.78;
+      border-radius: 9999px;
+      filter: blur(110px);
+      will-change: transform;
+      mix-blend-mode: screen;
+      transition: background 0.9s ease;
     }
 
-    @media (min-width: 2000px) {
-      .bg-embed-iframe {
-        transform: translate(-50%, -50%) scale(8.8);
-      }
+    .aurora-orb-1 {
+      width: 58vw;
+      height: 58vw;
+      top: -18vw;
+      left: -12vw;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      animation: auroraFloat1 calc(22s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-2 {
+      width: 52vw;
+      height: 52vw;
+      bottom: -20vw;
+      right: -10vw;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation: auroraFloat2 calc(26s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-3 {
+      width: 46vw;
+      height: 46vw;
+      top: 22vh;
+      right: 14vw;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation: auroraFloat3 calc(30s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-4 {
+      width: 44vw;
+      height: 44vw;
+      bottom: 8vh;
+      left: 20vw;
+      background: radial-gradient(circle, var(--orb-4) 0%, transparent 70%);
+      animation: auroraFloat4 calc(24s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraFloat1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(14vw, 10vh, 0) scale(1.14); }
+      100% { transform: translate3d(6vw, 20vh, 0) scale(0.95); }
+    }
+    @keyframes auroraFloat2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1.05); }
+      50%  { transform: translate3d(-15vw, -12vh, 0) scale(0.92); }
+      100% { transform: translate3d(-8vw, -22vh, 0) scale(1.12); }
+    }
+    @keyframes auroraFloat3 {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+      50%  { transform: translate3d(-16vw, 12vh, 0) scale(1.16); }
+      100% { transform: translate3d(8vw, -10vh, 0) scale(1.02); }
+    }
+    @keyframes auroraFloat4 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(12vw, -14vh, 0) scale(1.12); }
+      100% { transform: translate3d(-10vw, 8vh, 0) scale(0.94); }
+    }
+
+    /* 미세한 필름 그레인 / 노이즈 텍스처 오버레이 (고급 글래스모피즘 질감) */
+    .aurora-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
     }
 
     /* 진행률 바 애니메이션 */
@@ -133,17 +232,17 @@
   <!-- 페이지 배경: 일렁이는 그라데이션 임베드 레이어 -->
   <div id="pageBgLayer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none bg-ambient-fallback">
     <iframe
-      src="https://assets.pinterest.com/ext/embed.html?id=793759503077222265"
-      height="295"
-      width="345"
-      frameborder="0"
-      scrolling="no"
-      class="bg-embed-iframe"
-      title="일렁이는 그라데이션 배경"
-      tabindex="-1"
-    ></iframe>
-    <!-- 포스터 및 텍스트 가독성을 유지하는 은은한 다크 오버레이 -->
-    <div class="absolute inset-0 bg-[#07090e]/45"></div>
+<body class="relative flex flex-col h-screen w-screen overflow-hidden bg-[#060913] text-slate-100 cursor-default">
+
+  <!-- 페이지 배경: 60fps 풀스크린 애니메이션 메시 / 오로라 그라데이션 모션 레이어 -->
+  <div id="pageBgLayer" data-bg-theme="midnight-aurora" data-bg-speed="normal" class="aurora-bg-layer fixed inset-0 z-0 overflow-hidden pointer-events-none select-none">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+    <div class="aurora-orb aurora-orb-4"></div>
+    <!-- 미세한 노이즈 텍스처 및 포스터 가독성 유지용 다크 비네팅 오버레이 -->
+    <div class="aurora-noise absolute inset-0 opacity-60"></div>
+    <div class="absolute inset-0 bg-[#050811]/35"></div>
   </div>
 
   <!-- 상단 상태 바 (표시용 화면: 동기화 LED, 전체 게시판 제목, 현재 시간만 표시) -->
@@ -387,18 +486,60 @@
 
             <!-- 보안 PIN 및 JSON 백업/복원 -->
             <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
-              <div class="flex items-center gap-2 text-amber-400 font-bold text-base">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-                <h3>편집 잠금 PIN 및 백업 관리</h3>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-base">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                  <h3>편집 잠금 PIN 및 백업 관리</h3>
+                </div>
+                <span id="pinStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10">
+                  🔓 PIN 미설정
+                </span>
               </div>
               <p class="text-xs text-slate-400 leading-relaxed">
-                공공장소 전자 게시판의 임의 조작을 방지하려면 4자리 PIN 번호를 설정하세요. (비워두면 누구나 즉시 편집 가능)
+                공공장소 전자 게시판의 임의 조작을 방지하려면 4~6자리 PIN 번호를 설정하세요. 설정된 PIN은 브라우저와 클라우드에 이중 저장되어 새로고침해도 유지됩니다.
               </p>
 
               <div class="space-y-4">
                 <div>
-                  <label class="block text-xs text-slate-300 font-semibold mb-1">편집기 열기 PIN 번호 (선택사항, 4자리 숫자)</label>
-                  <input type="password" id="inputAdminPin" maxlength="6" placeholder="미설정 시 빈칸 유지" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-500" />
+                  <label class="block text-xs text-slate-300 font-semibold mb-1">편집기 열기 PIN 번호 (4~6자리 숫자)</label>
+                  <div class="flex gap-2">
+                    <input type="password" id="inputAdminPin" maxlength="6" placeholder="미설정 시 빈칸 유지" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-500" />
+                    <button onclick="savePinImmediately()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white cursor-pointer whitespace-nowrap">
+                      PIN 저장
+                    </button>
+                    <button onclick="clearPinImmediately()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-white/10 cursor-pointer whitespace-nowrap">
+                      PIN 해제
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 배경 그라데이션 모션 설정 -->
+                <div class="pt-3 border-t border-white/10 space-y-3">
+                  <div class="flex items-center gap-2 text-sky-400 font-bold text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>배경 그라데이션 모션</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] text-slate-400 mb-1">컬러 테마 프리셋</label>
+                      <select id="inputBgTheme" onchange="previewBackgroundSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-500">
+                        <option value="midnight-aurora">미드나잇 오로라 (기본)</option>
+                        <option value="deep-ocean">딥 오션 블루</option>
+                        <option value="warm-sunset">웜 선셋</option>
+                        <option value="emerald-mist">에메랄드 미스트</option>
+                        <option value="monochrome-silver">모노크롬 실버</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] text-slate-400 mb-1">모션 속도</label>
+                      <select id="inputBgSpeed" onchange="previewBackgroundSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-500">
+                        <option value="slow">느리게</option>
+                        <option value="normal">보통 (권장)</option>
+                        <option value="fast">빠르게</option>
+                        <option value="paused">정지</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="pt-2 border-t border-white/10 space-y-2.5">
@@ -570,6 +711,8 @@
       return {
         boardTitle: "캠퍼스 통합 전자게시판",
         adminPin: "",
+        bgTheme: "midnight-aurora",
+        bgSpeed: "normal",
         slideInterval: 4,
         slideEffect: "fade",
         showSubLabels: true,
@@ -704,6 +847,63 @@
     // App ID 확인
     const appId = typeof __app_id !== "undefined" ? __app_id : "digital-signage-app";
 
+    // 로컬 스토리지 안전 접근 헬퍼 (새로고침 시 PIN 및 보드 상태 즉시 복원)
+    function loadLocalPin(boardId) {
+      try {
+        return (localStorage.getItem(`signage_pin_${boardId}`) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function saveLocalPin(boardId, pin) {
+      try {
+        const cleaned = (pin || "").trim();
+        if (cleaned) {
+          localStorage.setItem(`signage_pin_${boardId}`, cleaned);
+        } else {
+          localStorage.removeItem(`signage_pin_${boardId}`);
+        }
+      } catch (e) {
+        console.warn("Local PIN save skipped:", e);
+      }
+    }
+
+    function loadLocalBoardState(boardId) {
+      try {
+        const raw = localStorage.getItem(`signage_board_${boardId}`);
+        const savedPin = loadLocalPin(boardId);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = { ...getDefaultBoardData(), ...parsed };
+          if (!merged.adminPin && savedPin) merged.adminPin = savedPin;
+          return merged;
+        }
+        if (savedPin) {
+          return { ...getDefaultBoardData(), adminPin: savedPin };
+        }
+      } catch (e) {
+        console.warn("Local board load skipped:", e);
+      }
+      return null;
+    }
+
+    function saveLocalBoardState(boardId, state) {
+      try {
+        localStorage.setItem(`signage_board_${boardId}`, JSON.stringify(state));
+        saveLocalPin(boardId, state.adminPin || "");
+      } catch (e) {
+        console.warn("Local board save skipped (quota or sandbox):", e);
+        saveLocalPin(boardId, state.adminPin || "");
+      }
+    }
+
+    // 페이지 로드 직후 로컬 상태 즉시 복원
+    const initialLocal = loadLocalBoardState(currentBoardId);
+    if (initialLocal) {
+      boardState = initialLocal;
+    }
+
     // 상단 실시간 동기화 LED 상태 업데이트 (초록: 연결됨, 노랑: 동기화 중, 회색: 오프라인)
     function updateSyncStatus(status) {
       const led = document.getElementById("syncLed");
@@ -772,7 +972,14 @@
             if (remoteData && remoteData.payload) {
               try {
                 const parsed = JSON.parse(remoteData.payload);
-                boardState = { ...getDefaultBoardData(), ...parsed };
+                const localPin = loadLocalPin(boardId);
+                const merged = { ...getDefaultBoardData(), ...parsed };
+                // 원격 데이터에 adminPin이 비어 있어도 기존 로컬 PIN이 초기화되지 않도록 안전 병합
+                if (!merged.adminPin && localPin) {
+                  merged.adminPin = localPin;
+                }
+                boardState = merged;
+                saveLocalBoardState(boardId, boardState);
                 renderAll();
                 updateSyncStatus("online", `실시간 동기화됨 · ${boardId}`);
                 checkAutoOpenEdit();
@@ -781,7 +988,7 @@
               }
             }
           } else {
-            // 최초 접속 시 기본 샘플 데이터를 클라우드에 시드 저장
+            // 최초 접속 시 현재 로컬 상태(설정된 PIN 포함)를 유지한 채 클라우드에 시드 저장
             await pushBoardToCloud(boardState, true);
             renderAll();
             updateSyncStatus("online", `새 보드 생성됨 · ${boardId}`);
@@ -799,6 +1006,7 @@
 
     // 클라우드에 현재 보드 상태 저장
     async function pushBoardToCloud(stateToSave, silent = false) {
+      saveLocalBoardState(currentBoardId, stateToSave);
       if (!db || !currentUser) {
         if (!silent) showToast("현재 화면에 즉시 반영되었습니다.", "success");
         return;
@@ -808,13 +1016,14 @@
         const docRef = doc(db, "artifacts", appId, "public", "data", "signage_boards", currentBoardId);
         await setDoc(docRef, {
           payload: JSON.stringify(stateToSave),
+          adminPin: (stateToSave.adminPin || "").trim(),
           updatedAt: Date.now()
         });
         updateSyncStatus("online", `실시간 동기화됨 · ${currentBoardId}`);
         if (!silent) showToast("저장 완료! 연결된 모든 게시판 화면에 즉시 반영됩니다.", "success");
       } catch (err) {
         console.error("Cloud save error:", err);
-        showToast("클라우드 저장 중 오류가 발생했습니다. 이미지 용량을 줄여보세요.", "error");
+        showToast("클라우드 저장 중 오류가 발생했습니다. 로컬에는 안전하게 저장되었습니다.", "error");
       }
     }
 
@@ -857,8 +1066,27 @@
     // =========================================================================
     // 5. 메인 화면 렌더링 (좌측 4:5 슬라이더 + 우측 6~8개 4:5 그리드)
     // =========================================================================
+    function applyBackgroundTheme(theme, speed) {
+      const bgLayer = document.getElementById("pageBgLayer");
+      if (!bgLayer) return;
+      bgLayer.setAttribute("data-bg-theme", theme || "midnight-aurora");
+      bgLayer.setAttribute("data-bg-speed", speed || "normal");
+    }
+
+    function previewBackgroundSettings() {
+      const themeEl = document.getElementById("inputBgTheme");
+      const speedEl = document.getElementById("inputBgSpeed");
+      if (!themeEl || !speedEl) return;
+      if (draftState) {
+        draftState.bgTheme = themeEl.value;
+        draftState.bgSpeed = speedEl.value;
+      }
+      applyBackgroundTheme(themeEl.value, speedEl.value);
+    }
+
     function renderAll() {
       document.getElementById("boardTitleDisplay").textContent = boardState.boardTitle || "SMART DIGITAL SIGNAGE";
+      applyBackgroundTheme(boardState.bgTheme || "midnight-aurora", boardState.bgSpeed || "normal");
       renderMainSlider();
       renderSubPostersGrid();
       lucide.createIcons();
@@ -1167,7 +1395,45 @@
       }
     }
 
+    function updatePinStatusBadge() {
+      const badge = document.getElementById("pinStatusBadge");
+      if (!badge) return;
+      const activePin = ((draftState && draftState.adminPin) || boardState.adminPin || "").trim();
+      if (activePin) {
+        badge.textContent = "🔒 PIN 잠금 활성화됨";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+      } else {
+        badge.textContent = "🔓 PIN 미설정";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10";
+      }
+    }
+
+    async function savePinImmediately() {
+      const pinVal = (document.getElementById("inputAdminPin").value || "").trim();
+      if (!pinVal) {
+        showToast("설정할 PIN 번호를 입력해 주세요.", "error");
+        return;
+      }
+      if (draftState) draftState.adminPin = pinVal;
+      boardState.adminPin = pinVal;
+      saveLocalPin(currentBoardId, pinVal);
+      updatePinStatusBadge();
+      await pushBoardToCloud(boardState, true);
+      showToast("PIN 번호가 영구 저장되었습니다.", "success");
+    }
+
+    async function clearPinImmediately() {
+      document.getElementById("inputAdminPin").value = "";
+      if (draftState) draftState.adminPin = "";
+      boardState.adminPin = "";
+      saveLocalPin(currentBoardId, "");
+      updatePinStatusBadge();
+      await pushBoardToCloud(boardState, true);
+      showToast("PIN 잠금이 해제되었습니다.", "info");
+    }
+
     function closeEditModal() {
+      applyBackgroundTheme(boardState.bgTheme || "midnight-aurora", boardState.bgSpeed || "normal");
       document.getElementById("editModal").classList.add("hidden");
       document.getElementById("resetConfirmModal").classList.add("hidden");
     }
@@ -1200,7 +1466,10 @@
       document.getElementById("inputBoardTitle").value = draftState.boardTitle || "";
       document.getElementById("inputBoardId").value = currentBoardId;
       document.getElementById("inputAdminPin").value = draftState.adminPin || "";
+      document.getElementById("inputBgTheme").value = draftState.bgTheme || "midnight-aurora";
+      document.getElementById("inputBgSpeed").value = draftState.bgSpeed || "normal";
 
+      updatePinStatusBadge();
       renderMainSlideEditor();
       renderSubPosterEditor();
       updateShareUrlDisplay();
@@ -1466,6 +1735,8 @@
       draftState.showSubLabels = document.getElementById("inputShowSubLabels").checked;
       draftState.boardTitle = (document.getElementById("inputBoardTitle").value || "").trim() || "캠퍼스 통합 전자게시판";
       draftState.adminPin = (document.getElementById("inputAdminPin").value || "").trim();
+      draftState.bgTheme = document.getElementById("inputBgTheme").value || "midnight-aurora";
+      draftState.bgSpeed = document.getElementById("inputBgSpeed").value || "normal";
 
       boardState = JSON.parse(JSON.stringify(draftState));
       renderAll();
@@ -1508,6 +1779,7 @@
       }
       currentBoardId = sanitized;
       document.getElementById("inputBoardId").value = currentBoardId;
+      boardState = loadStateFromLocal(currentBoardId);
 
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
         try {
@@ -1604,6 +1876,8 @@
       closePinModal,
       verifyPinAndOpen,
       resetPinAutoCloseTimer,
+      savePinImmediately,
+      clearPinImmediately,
       handleMainPosterClick,
       handleSubPosterClick,
       switchTab,
@@ -1623,7 +1897,10 @@
       exportBoardJson,
       importBoardJson,
       requestResetDefault,
-      confirmResetDefault
+      confirmResetDefault,
+      previewBackgroundSettings,
+      savePinImmediately,
+      clearPinImmediately
     });
 
     // =========================================================================
@@ -1634,7 +1911,6 @@
       const hours = String(now.getHours()).padStart(2, "0");
       const minutes = String(now.getMinutes()).padStart(2, "0");
       const seconds = String(now.getSeconds()).padStart(2, "0");
-
       const timeEl = document.getElementById("currentTime");
       if (timeEl) {
         timeEl.textContent = `${hours}:${minutes}:${seconds}`;
