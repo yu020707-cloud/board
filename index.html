@@ -22,11 +22,27 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background-color: #060913;
       color: #f8fafc;
-      overflow: hidden;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100%;
+        overflow: hidden;
+      }
+    }
+
+    /* 모바일 가로 탭 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* 4:5 비율 강제 유지 (1080x1350) */
@@ -255,7 +271,7 @@
     }
   </style>
 </head>
-<body class="relative flex flex-col h-screen w-screen overflow-hidden text-slate-100 cursor-default">
+<body class="relative flex flex-col min-h-[100dvh] lg:h-screen w-full overflow-x-hidden overflow-y-auto lg:overflow-hidden text-slate-100 cursor-default">
 
   <!-- 전체 화면 일렁이는 그라데이션 모션 배경 레이어 -->
   <div id="auroraBackground" class="aurora-bg-layer" data-theme="midnight-aurora" data-speed="normal" aria-hidden="true">
@@ -267,26 +283,26 @@
   </div>
 
   <!-- 상단 상태 바 (표시용 화면: 동기화 LED, 전체 게시판 제목, 현재 시간만 표시) -->
-  <header id="topBar" class="relative h-12 px-6 flex items-center justify-between border-b border-white/10 bg-[#0a0f1c]/55 backdrop-blur-xl shrink-0 z-20">
-    <div class="flex items-center gap-3">
-      <div id="syncLed" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#fbbf24]" title="실시간 동기화 상태"></div>
-      <h1 id="boardTitleDisplay" class="text-base md:text-lg font-bold tracking-tight text-white drop-shadow">
+  <header id="topBar" class="sticky top-0 lg:relative h-12 px-4 sm:px-6 flex items-center justify-between gap-2 border-b border-white/10 bg-[#0a0f1c]/70 backdrop-blur-xl shrink-0 z-20">
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <div id="syncLed" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#fbbf24] shrink-0" title="실시간 동기화 상태"></div>
+      <h1 id="boardTitleDisplay" class="text-sm sm:text-base md:text-lg font-bold tracking-tight text-white drop-shadow truncate">
         캠퍼스 통합 전자게시판
       </h1>
     </div>
 
     <!-- 우측 현재 시간만 표시 -->
-    <div class="flex items-center">
-      <span id="currentTime" class="text-base md:text-lg font-bold text-sky-300 tabular-nums tracking-wider drop-shadow">00:00:00</span>
+    <div class="flex items-center shrink-0">
+      <span id="currentTime" class="text-sm sm:text-base md:text-lg font-bold text-sky-300 tabular-nums tracking-wider drop-shadow">00:00:00</span>
     </div>
   </header>
 
-  <!-- 메인 16:9 사이니지 캔버스 영역 (비터치형: 호버 효과 없음, 포스터 외 배경 클릭 시 편집 모드 진입) -->
-  <main id="signageCanvas" class="relative z-10 flex-1 w-full h-[calc(100vh-3rem)] p-3 md:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 lg:gap-5 overflow-hidden">
+  <!-- 메인 16:9 사이니지 캔버스 영역 (PC/모니터: 16:9 고정, 모바일/태블릿: 세로 스크롤 반응형) -->
+  <main id="signageCanvas" class="relative z-10 flex-1 w-full lg:h-[calc(100vh-3rem)] p-3 sm:p-4 lg:p-5 pb-24 lg:pb-5 flex flex-col lg:flex-row gap-5 lg:gap-5 overflow-visible lg:overflow-hidden">
     
     <!-- 좌측 메인 영역: 1080x1350 (4:5 비율) 자동 순환 메인 포스터 -->
-    <section class="h-full flex items-center justify-center shrink-0">
-      <div id="mainSliderWrapper" class="poster-item-surface relative h-full max-h-full aspect-poster rounded-2xl overflow-hidden board-glass shadow-2xl">
+    <section class="w-full lg:w-auto lg:h-full flex items-center justify-center shrink-0">
+      <div id="mainSliderWrapper" class="poster-item-surface relative w-full max-w-[440px] sm:max-w-[500px] lg:max-w-none lg:w-auto lg:h-full max-h-full aspect-poster rounded-2xl overflow-hidden board-glass shadow-2xl">
         
         <!-- 슬라이드 이미지 컨테이너 -->
         <div id="mainSlidesContainer" class="relative w-full h-full bg-slate-900">
@@ -294,14 +310,14 @@
         </div>
 
         <!-- 하단 캡션 & 반응형 페이지 인디케이터 오버레이 (숫자 번호 없음, 소제목/대제목 확대 및 상향 배치) -->
-        <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-20 pb-8 px-7 flex flex-col gap-4 pointer-events-none">
+        <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-16 sm:pt-20 pb-6 sm:pb-8 px-5 sm:px-7 flex flex-col gap-3 sm:gap-4 pointer-events-none">
           <div class="flex flex-col gap-1.5">
             <div>
-              <span id="mainSlideBadge" class="inline-block px-3 py-1 rounded-md text-xs md:text-sm font-extrabold uppercase tracking-wider bg-indigo-500 text-white shadow">
+              <span id="mainSlideBadge" class="inline-block px-2.5 sm:px-3 py-1 rounded-md text-xs md:text-sm font-extrabold uppercase tracking-wider bg-indigo-500 text-white shadow">
                 MAIN NOTICE
               </span>
             </div>
-            <h2 id="mainSlideTitle" class="text-2xl md:text-3xl font-extrabold text-white leading-tight tracking-tight drop-shadow-md">
+            <h2 id="mainSlideTitle" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-tight tracking-tight drop-shadow-md">
               메인 포스터 안내
             </h2>
           </div>
@@ -319,83 +335,97 @@
       </div>
     </section>
 
-    <!-- 우측 서브 영역: 등록된 포스터 개수에 따라 자동 반응형 그리드 배치 -->
-    <section class="flex-1 h-full flex flex-col justify-center overflow-hidden">
-      <div id="subPostersGrid" class="w-full h-full grid gap-3 lg:gap-4 place-items-center">
+    <!-- 우측 서브 영역: 등록된 포스터 개수 및 화면 크기에 따라 자동 반응형 그리드 배치 -->
+    <section class="flex-1 w-full lg:h-full flex flex-col justify-start lg:justify-center overflow-visible lg:overflow-hidden">
+      <div id="subPostersGrid" class="w-full lg:h-full grid gap-3 lg:gap-4 place-items-center">
         <!-- JS로 등록된 포스터 개수에 맞춰 동적 행/열 자동 계산 렌더링 -->
       </div>
     </section>
   </main>
 
+  <!-- 모바일/태블릿 전용 플로팅 업로드·편집 버튼 (1920x1080 전자게시판 PC 화면에서는 완전히 숨김) -->
+  <button
+    type="button"
+    onclick="openEditModal()"
+    class="lg:hidden fixed bottom-5 right-4 z-30 flex items-center gap-2 px-4 py-3.5 rounded-full bg-indigo-600 active:bg-indigo-500 text-white text-sm font-bold shadow-[0_10px_28px_rgba(79,70,229,0.55)] border border-indigo-400/40 cursor-pointer"
+    aria-label="모바일 포스터 업로드 및 편집 열기"
+  >
+    <i data-lucide="image-plus" class="w-4 h-4"></i>
+    <span>포스터 업로드 · 편집</span>
+  </button>
+
   <!-- 토스트 알림 컨테이너 (alert() 대체) -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-20 inset-x-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- 편집 관리자 모달 (장소/계정 제약 없이 즉시 편집 & 3중 영구 저장)        -->
+  <!-- 편집 관리자 모달 (PC & 모바일 풀스크린 반응형 지원 + 3중 영구 저장)    -->
   <!-- ===================================================================== -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 md:p-6">
-    <div class="bg-[#0f1420] border border-white/15 rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+  <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 md:p-6">
+    <div class="bg-[#0f1420] sm:border border-white/15 rounded-none sm:rounded-2xl w-full max-w-6xl h-[100dvh] sm:h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       
       <!-- 모달 헤더 -->
-      <div class="px-6 py-4 border-b border-white/10 bg-[#141b2b] flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-white/10 bg-[#141b2b] flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 shrink-0">
             <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
           </div>
-          <div>
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              전자 게시판 원격 편집기
-              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">자동 압축 · 영구 저장</span>
+          <div class="min-w-0">
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 truncate">
+              <span class="truncate">전자 게시판 원격 편집기</span>
+              <span class="hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">자동 압축 · 영구 저장</span>
             </h2>
-            <p class="text-xs text-slate-400">이미지와 제목 변경 사항은 기기(IndexedDB)와 클라우드에 동시 저장되어 새로고침 후에도 안전하게 유지됩니다.</p>
+            <p class="hidden sm:block text-xs text-slate-400 truncate">이미지와 제목 변경 사항은 기기(IndexedDB)와 클라우드에 동시 저장되어 새로고침 후에도 안전하게 유지됩니다.</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="saveAndApplyChanges()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="saveAndApplyChanges()" class="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
             <i data-lucide="cloud-upload" class="w-4 h-4"></i>
             <span>저장 및 게시판 반영</span>
           </button>
-          <button onclick="closeEditModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-all cursor-pointer">
+          <button onclick="closeEditModal()" class="p-2.5 sm:p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-all cursor-pointer" aria-label="편집기 닫기">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <!-- 모달 탭 네비게이션 -->
-      <div class="px-6 pt-3 bg-[#111726] border-b border-white/10 flex items-center gap-2 overflow-x-auto shrink-0">
-        <button onclick="switchTab('mainSlider')" id="tab-mainSlider" class="tab-btn px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-indigo-500 text-indigo-400 bg-white/5 flex items-center gap-2 cursor-pointer whitespace-nowrap">
-          <i data-lucide="play-square" class="w-4 h-4"></i>
-          <span>1. 좌측 순환 포스터 (메인)</span>
+      <!-- 모달 탭 네비게이션 (모바일 3분할 고정 탭 / PC 좌측 정렬 탭) -->
+      <div class="px-2 sm:px-6 pt-2 sm:pt-3 bg-[#111726] border-b border-white/10 grid grid-cols-3 sm:flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <button onclick="switchTab('mainSlider')" id="tab-mainSlider" class="tab-btn px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-indigo-500 text-indigo-400 bg-white/5 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap">
+          <i data-lucide="play-square" class="w-4 h-4 shrink-0"></i>
+          <span class="sm:hidden">순환 포스터</span>
+          <span class="hidden sm:inline">1. 좌측 순환 포스터 (메인)</span>
         </button>
-        <button onclick="switchTab('subGrid')" id="tab-subGrid" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 cursor-pointer whitespace-nowrap">
-          <i data-lucide="grid" class="w-4 h-4"></i>
-          <span>2. 우측 고정 포스터 (자동 반응형)</span>
+        <button onclick="switchTab('subGrid')" id="tab-subGrid" class="tab-btn px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap">
+          <i data-lucide="grid" class="w-4 h-4 shrink-0"></i>
+          <span class="sm:hidden">고정 포스터</span>
+          <span class="hidden sm:inline">2. 우측 고정 포스터 (자동 반응형)</span>
         </button>
-        <button onclick="switchTab('syncSettings')" id="tab-syncSettings" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 cursor-pointer whitespace-nowrap">
-          <i data-lucide="sliders" class="w-4 h-4"></i>
-          <span>3. 배경 모션 · 원격 공유 · PIN · 백업</span>
+        <button onclick="switchTab('syncSettings')" id="tab-syncSettings" class="tab-btn px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap">
+          <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
+          <span class="sm:hidden">설정·공유</span>
+          <span class="hidden sm:inline">3. 배경 모션 · 원격 공유 · PIN · 백업</span>
         </button>
       </div>
 
       <!-- 모달 본문 콘텐츠 -->
-      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
 
         <!-- [탭 1] 좌측 순환 포스터 관리 -->
-        <div id="panel-mainSlider" class="space-y-6">
-          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap items-center gap-4">
+        <div id="panel-mainSlider" class="space-y-5 sm:space-y-6">
+          <div class="p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4">
               <div>
-                <label class="block text-xs text-slate-400 mb-1">자동 순환 간격 (초)</label>
+                <label class="block text-xs text-slate-400 mb-1">순환 간격 (초)</label>
                 <div class="flex items-center gap-2">
-                  <input type="number" id="inputSlideInterval" min="2" max="60" value="4" class="w-20 px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-sm font-bold text-white focus:outline-none focus:border-indigo-500" />
-                  <span class="text-xs text-slate-400">초마다 전환</span>
+                  <input type="number" id="inputSlideInterval" inputmode="numeric" min="2" max="60" value="4" class="w-full sm:w-20 px-3 py-2 sm:py-1.5 rounded-lg bg-slate-900 border border-white/15 text-base sm:text-sm font-bold text-white focus:outline-none focus:border-indigo-500" />
+                  <span class="hidden sm:inline text-xs text-slate-400">초마다 전환</span>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs text-slate-400 mb-1">전환 애니메이션 효과</label>
-                <select id="inputSlideEffect" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500">
+                <label class="block text-xs text-slate-400 mb-1">전환 효과</label>
+                <select id="inputSlideEffect" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg bg-slate-900 border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-indigo-500">
                   <option value="fade">부드러운 페이드 (Fade)</option>
                   <option value="slide">우측 슬라이드 (Slide)</option>
                   <option value="zoom">줌 인 페이드 (Zoom)</option>
@@ -403,10 +433,18 @@
               </div>
             </div>
 
-            <button onclick="addMainSlideItem()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow transition-all cursor-pointer">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>새 순환 포스터 추가</span>
-            </button>
+            <!-- 모바일·PC 공용 업로드 액션 (사진 여러 장 바로 추가 + 빈 슬라이드 추가) -->
+            <div class="grid grid-cols-2 sm:flex items-center gap-2">
+              <label class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow transition-all cursor-pointer">
+                <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
+                <span>사진 바로 추가</span>
+                <input type="file" accept="image/*" multiple onchange="bulkUploadMainSlides(event)" class="hidden" />
+              </label>
+              <button onclick="addMainSlideItem()" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow transition-all cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+                <span>샘플 슬라이드</span>
+              </button>
+            </div>
           </div>
 
           <div id="mainSlideEditorList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -415,43 +453,50 @@
         </div>
 
         <!-- [탭 2] 우측 고정 포스터 관리 -->
-        <div id="panel-subGrid" class="hidden space-y-6">
-          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap items-center gap-6">
+        <div id="panel-subGrid" class="hidden space-y-5 sm:space-y-6">
+          <div class="p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-sm font-bold text-white">현재 등록된 고정 포스터:</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold text-white">등록된 고정 포스터:</span>
                   <span id="subPosterCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">6개</span>
                 </div>
                 <p class="text-xs text-slate-400 mt-1">
-                  포스터를 추가하거나 삭제하면 개수에 맞춰 우측 화면의 행/열이 자동으로 균형 있게 배치됩니다.
+                  포스터를 추가·삭제하면 개수와 화면 크기에 맞춰 자동으로 균형 있게 배치됩니다.
                 </p>
               </div>
 
               <div>
-                <label class="block text-xs text-slate-400 mb-1">포스터 하단 제목 라벨 표시</label>
-                <label class="inline-flex items-center gap-2 cursor-pointer mt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer py-1">
                   <input type="checkbox" id="inputShowSubLabels" class="w-4 h-4 rounded accent-indigo-500" checked />
-                  <span class="text-sm text-slate-200">카드 하단에 제목/뱃지 오버레이 표시</span>
+                  <span class="text-sm text-slate-200">하단 제목/뱃지 라벨 표시</span>
                 </label>
               </div>
             </div>
 
-            <button onclick="addSubPosterItem()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow transition-all cursor-pointer">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>새 고정 포스터 추가</span>
-            </button>
+            <!-- 모바일·PC 공용 업로드 액션 (사진 여러 장 한꺼번에 추가 + 샘플 추가) -->
+            <div class="grid grid-cols-2 sm:flex items-center gap-2">
+              <label class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow transition-all cursor-pointer">
+                <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
+                <span>사진 바로 추가</span>
+                <input type="file" accept="image/*" multiple onchange="bulkUploadSubPosters(event)" class="hidden" />
+              </label>
+              <button onclick="addSubPosterItem()" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow transition-all cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+                <span>샘플 포스터</span>
+              </button>
+            </div>
           </div>
 
-          <div id="subPostersEditorList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div id="subPostersEditorList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <!-- JS로 렌더링 -->
           </div>
         </div>
 
         <!-- [탭 3] 배경 모션 · 원격 공유 · PIN 잠금 · 백업 -->
-        <div id="panel-syncSettings" class="hidden space-y-6">
+        <div id="panel-syncSettings" class="hidden space-y-5 sm:space-y-6">
           <!-- 배경 그라데이션 모션 설정 카드 -->
-          <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
             <div class="flex items-center gap-2 text-sky-400 font-bold text-base">
               <i data-lucide="sparkles" class="w-5 h-5"></i>
               <h3>배경 그라데이션 모션 설정</h3>
@@ -459,7 +504,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs text-slate-300 font-semibold mb-1.5">배경 컬러 테마</label>
-                <select id="inputBgTheme" onchange="previewBackgroundSettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-500">
+                <select id="inputBgTheme" onchange="previewBackgroundSettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-sky-500">
                   <option value="midnight-aurora">미드나잇 오로라 (인디고 · 시안 · 바이올렛)</option>
                   <option value="deep-ocean">딥 오션 블루 (스카이 · 에메랄드 · 블루)</option>
                   <option value="warm-sunset">웜 선셋 (로즈 · 앰버 · 퍼플)</option>
@@ -469,7 +514,7 @@
               </div>
               <div>
                 <label class="block text-xs text-slate-300 font-semibold mb-1.5">그라데이션 일렁임 속도</label>
-                <select id="inputBgSpeed" onchange="previewBackgroundSettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-sky-500">
+                <select id="inputBgSpeed" onchange="previewBackgroundSettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-sky-500">
                   <option value="slow">느리게 (은은한 움직임)</option>
                   <option value="normal">보통 (기본 권장)</option>
                   <option value="fast">빠르게 (역동적인 모션)</option>
@@ -479,9 +524,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <!-- 게시판 기본 및 원격 공유 채널 설정 -->
-            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
               <div class="flex items-center gap-2 text-indigo-400 font-bold text-base">
                 <i data-lucide="globe" class="w-5 h-5"></i>
                 <h3>게시판 이름 및 원격 보드 채널</h3>
@@ -493,14 +538,14 @@
               <div class="space-y-3">
                 <div>
                   <label class="block text-xs text-slate-300 font-semibold mb-1">상단 게시판 타이틀</label>
-                  <input type="text" id="inputBoardTitle" placeholder="예: 캠퍼스 통합 전자게시판" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-500" />
+                  <input type="text" id="inputBoardTitle" placeholder="예: 캠퍼스 통합 전자게시판" class="w-full px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-900 border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
                 </div>
 
                 <div>
                   <label class="block text-xs text-slate-300 font-semibold mb-1">원격 동기화 보드 ID (영문/숫자)</label>
-                  <div class="flex gap-2">
-                    <input type="text" id="inputBoardId" placeholder="main-board" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm font-mono text-emerald-300 focus:outline-none focus:border-indigo-500" />
-                    <button onclick="switchBoardChannel()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-white/10 cursor-pointer">
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="inputBoardId" placeholder="main-board" class="flex-1 px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-900 border border-white/15 text-base sm:text-sm font-mono text-emerald-300 focus:outline-none focus:border-indigo-500" />
+                    <button onclick="switchBoardChannel()" class="px-4 py-2.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-white/10 cursor-pointer whitespace-nowrap">
                       채널 전환
                     </button>
                   </div>
@@ -508,9 +553,9 @@
 
                 <div>
                   <label class="block text-xs text-slate-300 font-semibold mb-1">전자 게시판 표시 전용 URL (모니터용)</label>
-                  <div class="flex gap-2">
-                    <input type="text" id="shareUrlOutput" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-slate-400 font-mono" />
-                    <button onclick="copyUrlFromInput('shareUrlOutput', '게시판 표시 URL이 복사되었습니다.')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="shareUrlOutput" readonly class="flex-1 px-3 py-2.5 sm:py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-slate-400 font-mono" />
+                    <button onclick="copyUrlFromInput('shareUrlOutput', '게시판 표시 URL이 복사되었습니다.')" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
                       <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                       <span>표시 URL 복사</span>
                     </button>
@@ -519,9 +564,9 @@
 
                 <div>
                   <label class="block text-xs text-emerald-300 font-semibold mb-1">계정 없이 바로 편집 URL (스마트폰/원격 PC용)</label>
-                  <div class="flex gap-2">
-                    <input type="text" id="editUrlOutput" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-emerald-500/30 text-xs text-emerald-300 font-mono" />
-                    <button onclick="copyUrlFromInput('editUrlOutput', '계정 없이 바로 편집 URL이 복사되었습니다.')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="editUrlOutput" readonly class="flex-1 px-3 py-2.5 sm:py-2 rounded-xl bg-slate-950 border border-emerald-500/30 text-xs text-emerald-300 font-mono" />
+                    <button onclick="copyUrlFromInput('editUrlOutput', '계정 없이 바로 편집 URL이 복사되었습니다.')" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
                       <i data-lucide="link" class="w-3.5 h-3.5"></i>
                       <span>편집 URL 복사</span>
                     </button>
@@ -531,8 +576,8 @@
             </div>
 
             <!-- 보안 PIN 및 JSON 백업/복원 -->
-            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
-              <div class="flex items-center justify-between gap-2">
+            <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-2 text-amber-400 font-bold text-base">
                   <i data-lucide="shield-check" class="w-5 h-5"></i>
                   <h3>편집 잠금 PIN 및 백업 관리</h3>
@@ -548,35 +593,37 @@
               <div class="space-y-4">
                 <div>
                   <label class="block text-xs text-slate-300 font-semibold mb-1">편집기 열기 PIN 번호 (4~6자리)</label>
-                  <div class="flex gap-2">
-                    <input type="password" id="inputAdminPin" maxlength="6" placeholder="예: 1234" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-500" />
-                    <button onclick="savePinImmediately()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white cursor-pointer whitespace-nowrap">
-                      PIN 저장
-                    </button>
-                    <button onclick="clearPinImmediately()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-white/10 cursor-pointer whitespace-nowrap">
-                      PIN 해제
-                    </button>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="password" id="inputAdminPin" inputmode="numeric" maxlength="6" placeholder="예: 1234" class="flex-1 px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-900 border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+                    <div class="grid grid-cols-2 sm:flex gap-2">
+                      <button onclick="savePinImmediately()" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white cursor-pointer whitespace-nowrap">
+                        PIN 저장
+                      </button>
+                      <button onclick="clearPinImmediately()" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-white/10 cursor-pointer whitespace-nowrap">
+                        PIN 해제
+                      </button>
+                    </div>
                   </div>
                 </div>
 
                 <div class="pt-2 border-t border-white/10 space-y-2.5">
                   <label class="block text-xs text-slate-300 font-semibold">전체 데이터 파일 백업 / 불러오기 (JSON)</label>
-                  <div class="flex flex-wrap gap-2">
-                    <button onclick="exportBoardJson()" class="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition-all cursor-pointer">
-                      <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="exportBoardJson()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition-all cursor-pointer">
+                      <i data-lucide="download" class="w-4 h-4 text-sky-400 shrink-0"></i>
                       <span>JSON 내보내기</span>
                     </button>
-                    <label class="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition-all cursor-pointer">
-                      <i data-lucide="upload" class="w-4 h-4 text-emerald-400"></i>
+                    <label class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-white/10 transition-all cursor-pointer">
+                      <i data-lucide="upload" class="w-4 h-4 text-emerald-400 shrink-0"></i>
                       <span>JSON 불러오기</span>
                       <input type="file" accept=".json" onchange="importBoardJson(event)" class="hidden" />
                     </label>
                   </div>
                 </div>
 
-                <div class="pt-2 border-t border-white/10 flex justify-between items-center">
+                <div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2">
                   <span class="text-xs text-slate-400">기본 샘플 포스터 상태로 되돌리기</span>
-                  <button onclick="requestResetDefault()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 cursor-pointer">
+                  <button onclick="requestResetDefault()" class="px-3.5 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold border border-rose-500/30 cursor-pointer shrink-0">
                     초기 샘플 복원
                   </button>
                 </div>
@@ -586,17 +633,18 @@
         </div>
       </div>
 
-      <!-- 모달 하단 푸터 -->
-      <div class="px-6 py-3.5 border-t border-white/10 bg-[#141b2b] flex items-center justify-between text-xs text-slate-400 shrink-0">
-        <div>
+      <!-- 모달 하단 푸터 (모바일 하단 고정 저장 바 최적화) -->
+      <div class="px-4 sm:px-6 py-3 sm:py-3.5 border-t border-white/10 bg-[#141b2b] flex items-center justify-between gap-3 text-xs text-slate-400 shrink-0">
+        <div class="hidden sm:block">
           💡 팁: 포스터 바깥 <strong>배경 빈 공간</strong>이나 <strong>상단 바를 클릭</strong>하거나, 키보드 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-white/10">E</kbd> 키를 누르면 편집 창이 열립니다.
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold cursor-pointer">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="closeEditModal()" class="px-4 py-3 sm:py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold cursor-pointer">
             닫기
           </button>
-          <button onclick="saveAndApplyChanges()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer">
-            저장 완료
+          <button onclick="saveAndApplyChanges()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-3 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm sm:text-xs font-bold shadow-lg shadow-indigo-600/25 cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-4 h-4 sm:hidden"></i>
+            <span>저장 및 게시판 반영</span>
           </button>
         </div>
       </div>
@@ -626,16 +674,17 @@
       <input
         type="password"
         id="pinVerifyInput"
+        inputmode="numeric"
         maxlength="6"
         placeholder="PIN 번호 입력"
         oninput="resetPinAutoCloseTimer()"
         onkeydown="if(event.key==='Enter') verifyPinAndOpen()"
-        class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-center text-lg tracking-widest font-bold text-white focus:outline-none focus:border-indigo-500"
+        class="w-full px-4 py-3 sm:py-2.5 rounded-xl bg-slate-900 border border-white/15 text-center text-lg tracking-widest font-bold text-white focus:outline-none focus:border-indigo-500"
       />
 
       <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 cursor-pointer">취소</button>
-        <button onclick="verifyPinAndOpen()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white cursor-pointer">확인</button>
+        <button onclick="closePinModal()" class="px-4 py-2.5 sm:py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 cursor-pointer">취소</button>
+        <button onclick="verifyPinAndOpen()" class="px-5 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white cursor-pointer">확인</button>
       </div>
     </div>
   </div>
@@ -1441,26 +1490,43 @@
 
       const posters = (boardState.subPosters || []).filter((item) => item && item.active !== false);
       const count = posters.length;
+      const viewportWidth = window.innerWidth || 1920;
+      const isMobile = viewportWidth < 640;
+      const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
 
       if (count === 0) {
         grid.style.gridTemplateColumns = "1fr";
-        grid.style.gridTemplateRows = "1fr";
+        grid.style.gridTemplateRows = isMobile || isTablet ? "auto" : "1fr";
         grid.innerHTML = `
-          <div class="w-full h-full rounded-2xl border border-dashed border-white/15 bg-white/[0.03] flex flex-col items-center justify-center text-slate-400 p-6 text-center pointer-events-none">
+          <div class="w-full min-h-[220px] lg:h-full rounded-2xl border border-dashed border-white/15 bg-white/[0.03] flex flex-col items-center justify-center text-slate-400 p-6 text-center pointer-events-none">
             <i data-lucide="image" class="w-10 h-10 mb-2 opacity-40"></i>
             <p class="text-sm font-medium">등록된 고정 포스터가 없습니다.</p>
-            <p class="text-xs text-slate-500 mt-1">배경을 클릭해 편집기에서 포스터를 추가하세요.</p>
+            <p class="text-xs text-slate-500 mt-1">하단 편집 버튼이나 배경을 눌러 포스터를 추가하세요.</p>
           </div>
         `;
         return;
       }
 
-      const { cols, rows } = getAutoGridDimensions(count);
-      grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-      grid.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+      if (isMobile) {
+        const mobileCols = count === 1 ? 1 : 2;
+        grid.style.gridTemplateColumns = `repeat(${mobileCols}, minmax(0, 1fr))`;
+        grid.style.gridTemplateRows = "auto";
+      } else if (isTablet) {
+        const tabletCols = Math.min(count, 3);
+        grid.style.gridTemplateColumns = `repeat(${tabletCols}, minmax(0, 1fr))`;
+        grid.style.gridTemplateRows = "auto";
+      } else {
+        const { cols, rows } = getAutoGridDimensions(count);
+        grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+        grid.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+      }
+
+      const cardSizeClass = isMobile || isTablet
+        ? "w-full h-auto"
+        : "h-full max-h-full max-w-full";
 
       grid.innerHTML = posters.map((item, idx) => `
-        <div class="poster-item-surface relative h-full max-h-full max-w-full aspect-poster rounded-xl overflow-hidden board-glass">
+        <div class="poster-item-surface relative ${cardSizeClass} aspect-poster rounded-xl overflow-hidden board-glass">
           <img
             src="${item.imageUrl}"
             alt="${escapeHtml(item.title || `포스터 ${idx + 1}`)}"
@@ -1468,9 +1534,9 @@
             class="w-full h-full object-cover"
           />
           ${boardState.showSubLabels ? `
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent pt-10 pb-3 px-3.5 flex items-center gap-2 pointer-events-none">
-              ${item.badge ? `<span class="px-2 py-0.5 rounded text-xs md:text-sm font-extrabold bg-indigo-500/95 text-white shrink-0 shadow">${escapeHtml(item.badge)}</span>` : ""}
-              <p class="text-sm md:text-base font-bold text-white truncate drop-shadow">${escapeHtml(item.title || "")}</p>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent pt-10 pb-2.5 sm:pb-3 px-2.5 sm:px-3.5 flex items-center gap-1.5 sm:gap-2 pointer-events-none">
+              ${item.badge ? `<span class="px-1.5 sm:px-2 py-0.5 rounded text-[11px] sm:text-xs md:text-sm font-extrabold bg-indigo-500/95 text-white shrink-0 shadow">${escapeHtml(item.badge)}</span>` : ""}
+              <p class="text-xs sm:text-sm md:text-base font-bold text-white truncate drop-shadow">${escapeHtml(item.title || "")}</p>
             </div>
           ` : ""}
         </div>
@@ -1574,10 +1640,10 @@
         const panel = document.getElementById(`panel-${t}`);
         if (!btn || !panel) return;
         if (t === tabName) {
-          btn.className = "tab-btn px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 border-indigo-500 text-indigo-400 bg-white/5 flex items-center gap-2 cursor-pointer whitespace-nowrap";
+          btn.className = "tab-btn px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-indigo-500 text-indigo-400 bg-white/5 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap";
           panel.classList.remove("hidden");
         } else {
-          btn.className = "tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 cursor-pointer whitespace-nowrap";
+          btn.className = "tab-btn px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap";
           panel.classList.add("hidden");
         }
       });
@@ -1587,17 +1653,116 @@
       }
       safeCreateIcons();
     }
+    // 좌측 순환 포스터 에디터 목록 렌더링 (모바일 터치 업로드 및 드래그앤드롭 지원)
+    function renderMainSlideEditor() {
+      const listEl = document.getElementById("mainSlideEditorList");
+      if (!listEl || !draftState) return;
 
-    function updatePinStatusBadge() {
-      const badge = document.getElementById("pinStatusBadge");
-      if (!badge) return;
-      const pin = (boardState.adminPin || loadLocalPin(currentBoardId) || "").trim();
-      if (pin) {
-        badge.textContent = "🔒 PIN 잠금 활성화됨";
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35";
-      } else {
-        badge.textContent = "🔓 PIN 미설정";
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10";
+      const slides = draftState.mainSlides || [];
+      if (slides.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full p-8 rounded-xl border border-dashed border-white/15 text-center text-slate-400 text-sm">
+            등록된 순환 포스터가 없습니다. 상단 <strong>사진 바로 추가</strong> 버튼을 눌러 휴대폰 갤러리나 PC에서 이미지를 추가하세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = slides.map((slide, idx) => `
+        <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-white/10 flex flex-col sm:flex-row gap-3.5 sm:gap-4">
+          <div class="flex sm:flex-col items-center sm:items-stretch gap-3 sm:gap-2 sm:w-28 shrink-0">
+            <label
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleMainDrop(${idx}, event)"
+              class="relative w-24 sm:w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10 transition-colors cursor-pointer block shrink-0"
+              title="탭하거나 이미지를 드래그하여 교체할 수 있습니다"
+            >
+              <img src="${slide.imageUrl}" alt="미리보기" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover pointer-events-none" />
+              <div class="sm:hidden absolute inset-x-0 bottom-0 bg-black/70 text-[10px] font-bold text-center text-white py-1">탭하여 교체</div>
+              <input type="file" accept="image/*" onchange="uploadMainSlideImage(${idx}, event)" class="hidden" />
+            </label>
+            <div class="flex-1 sm:flex-none flex flex-col gap-2 w-full">
+              <div class="flex sm:hidden items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-indigo-400">순환 포스터 #${idx + 1}</span>
+                <div class="flex items-center gap-1">
+                  <button onclick="moveMainSlide(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-2 rounded-lg bg-white/5 active:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="앞으로 이동">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="moveMainSlide(${idx}, 1)" ${idx === slides.length - 1 ? "disabled" : ""} class="p-2 rounded-lg bg-white/5 active:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="뒤로 이동">
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="removeMainSlide(${idx})" class="p-2 rounded-lg bg-rose-500/15 active:bg-rose-500/30 text-rose-400 cursor-pointer" title="삭제">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <label class="w-full py-2.5 sm:py-1.5 px-2.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-200 text-xs sm:text-[11px] font-bold text-center cursor-pointer transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="image-plus" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
+                <span>사진 업로드</span>
+                <input type="file" accept="image/*" onchange="uploadMainSlideImage(${idx}, event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
+            <div class="hidden sm:flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-indigo-400">순환 포스터 #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="moveMainSlide(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="앞으로 이동">
+                  <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="moveMainSlide(${idx}, 1)" ${idx === slides.length - 1 ? "disabled" : ""} class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="뒤로 이동">
+                  <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="removeMainSlide(${idx})" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 cursor-pointer" title="삭제">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-0.5">소제목 (상단 뱃지)</label>
+                <input type="text" value="${escapeHtml(slide.badge || "")}" oninput="updateMainSlideField(${idx}, 'badge', this.value)" placeholder="예: SPECIAL NOTICE" class="w-full px-3 sm:px-2.5 py-2 sm:py-1.5 rounded-lg bg-slate-950 border border-white/10 text-base sm:text-xs text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-0.5">대제목 (하단 메인 타이틀)</label>
+                <input type="text" value="${escapeHtml(slide.title || "")}" oninput="updateMainSlideField(${idx}, 'title', this.value)" placeholder="포스터 안내 제목 입력" class="w-full px-3 sm:px-2.5 py-2 sm:py-1.5 rounded-lg bg-slate-950 border border-white/10 text-base sm:text-xs text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <p class="hidden sm:block text-[10px] text-slate-500">💡 이미지를 썸네일에 드래그앤드롭하거나 '사진 업로드' 버튼을 눌러 교체하세요.</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      safeCreateIcons();
+    }
+
+    // 모바일/PC 사진 여러 장 한꺼번에 순환 포스터로 추가
+    async function bulkUploadMainSlides(event) {
+      const files = Array.from(event.target.files || []).filter((f) => f.type.startsWith("image/"));
+      if (files.length === 0 || !draftState) return;
+      try {
+        showToast(`${files.length}장의 사진을 최적화 압축하여 추가 중입니다...`, "info");
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const compressed = await compressImageFile(file, 720, 900, 0.72);
+          const cleanName = file.name.replace(/\.[^/.]+$/, "").slice(0, 28) || `포스터 ${draftState.mainSlides.length + 1}`;
+          draftState.mainSlides.push({
+            id: "m_" + Date.now() + "_" + i,
+            badge: "NOTICE",
+            title: cleanName,
+            imageUrl: compressed
+          });
+        }
+        renderMainSlideEditor();
+        showToast(`${files.length}장의 순환 포스터가 추가되었습니다. 하단 저장 버튼을 눌러 반영하세요.`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("일부 이미지를 처리하는 중 오류가 발생했습니다.", "error");
+      } finally {
+        event.target.value = "";
       }
     }
 
@@ -1649,77 +1814,24 @@
       saveLocalPin(currentBoardId, "");
       updatePinStatusBadge();
       await pushBoardToCloud(boardState, true);
-      showToast("PIN 잠금이 해제되었습니다.", "success");
+      showToast("PIN 잠금이 해제되었습니다.", "info");
     }
 
-    // 좌측 순환 포스터 에디터 목록 렌더링 (URL 입력 옵션 제거, 파일 업로드 및 드래그앤드롭 전용)
-    function renderMainSlideEditor() {
-      const listEl = document.getElementById("mainSlideEditorList");
-      if (!listEl || !draftState) return;
-
-      const slides = draftState.mainSlides || [];
-      if (slides.length === 0) {
-        listEl.innerHTML = `
-          <div class="col-span-full p-8 rounded-xl border border-dashed border-white/15 text-center text-slate-400 text-sm">
-            등록된 순환 포스터가 없습니다. 우측 상단 <strong>새 순환 포스터 추가</strong> 버튼을 눌러 추가하세요.
-          </div>
-        `;
-        return;
+    // PIN 설정 상태 배지 업데이트
+    function updatePinStatusBadge() {
+      const badge = document.getElementById("pinStatusBadge");
+      if (!badge) return;
+      const activePin = ((draftState && draftState.adminPin) || boardState.adminPin || loadLocalPin(currentBoardId) || "").trim();
+      if (activePin) {
+        badge.textContent = "🔒 PIN 잠금 활성화됨";
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+      } else {
+        badge.textContent = "🔓 PIN 미설정";
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-white/10";
       }
-
-      listEl.innerHTML = slides.map((slide, idx) => `
-        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 flex gap-4">
-          <div class="w-24 sm:w-28 shrink-0 flex flex-col gap-2">
-            <div
-              ondragover="handleDragOver(event)"
-              ondragleave="handleDragLeave(event)"
-              ondrop="handleMainDrop(${idx}, event)"
-              class="w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10 transition-colors"
-              title="이미지를 여기로 드래그하여 교체할 수 있습니다"
-            >
-              <img src="${slide.imageUrl}" alt="미리보기" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover pointer-events-none" />
-            </div>
-            <label class="w-full py-1.5 px-2 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-300 text-[11px] font-bold text-center cursor-pointer transition-all flex items-center justify-center gap-1">
-              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-              <span>사진 업로드</span>
-              <input type="file" accept="image/*" onchange="uploadMainSlideImage(${idx}, event)" class="hidden" />
-            </label>
-          </div>
-
-          <div class="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-indigo-400">순환 포스터 #${idx + 1}</span>
-              <div class="flex items-center gap-1">
-                <button onclick="moveMainSlide(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="앞으로 이동">
-                  <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-                </button>
-                <button onclick="moveMainSlide(${idx}, 1)" ${idx === slides.length - 1 ? "disabled" : ""} class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="뒤로 이동">
-                  <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-                </button>
-                <button onclick="removeMainSlide(${idx})" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 cursor-pointer" title="삭제">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-0.5">소제목 (상단 뱃지)</label>
-                <input type="text" value="${escapeHtml(slide.badge || "")}" oninput="updateMainSlideField(${idx}, 'badge', this.value)" placeholder="예: SPECIAL NOTICE" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/10 text-xs text-white focus:outline-none focus:border-indigo-500" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-0.5">대제목 (하단 메인 타이틀)</label>
-                <input type="text" value="${escapeHtml(slide.title || "")}" oninput="updateMainSlideField(${idx}, 'title', this.value)" placeholder="포스터 안내 제목 입력" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/10 text-xs text-white focus:outline-none focus:border-indigo-500" />
-              </div>
-              <p class="text-[10px] text-slate-500">💡 이미지를 썸네일에 드래그앤드롭하거나 '사진 업로드' 버튼을 눌러 교체하세요.</p>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      safeCreateIcons();
     }
 
+    // 좌측 순환 포스터 추가/수정/업로드/정렬/삭제 함수
     function addMainSlideItem() {
       if (!draftState) return;
       const newNum = (draftState.mainSlides || []).length + 1;
@@ -1749,7 +1861,7 @@
     async function processMainSlideFile(idx, file) {
       if (!file || !file.type.startsWith("image/") || !draftState || !draftState.mainSlides[idx]) return;
       try {
-        showToast("이미지를 최적화 압축 중입니다...", "info");
+        showToast("메인 포스터 이미지를 최적화 압축 중입니다...", "info");
         const compressed = await compressImageFile(file, 720, 900, 0.72);
         draftState.mainSlides[idx].imageUrl = compressed;
         renderMainSlideEditor();
@@ -1800,7 +1912,7 @@
       renderMainSlideEditor();
     }
 
-    // 우측 고정 포스터 에디터 목록 렌더링 (URL 입력 옵션 제거)
+    // 우측 고정 포스터 에디터 목록 렌더링 (모바일 가로 카드 / PC 세로 카드 반응형)
     function renderSubPosterEditor() {
       const listEl = document.getElementById("subPostersEditorList");
       const countBadge = document.getElementById("subPosterCountBadge");
@@ -1809,59 +1921,108 @@
       const posters = draftState.subPosters || [];
       if (countBadge) {
         const { cols, rows } = getAutoGridDimensions(Math.max(1, posters.length));
-        countBadge.textContent = posters.length > 0 ? `${posters.length}개 (${cols}×${rows} 자동배치)` : "0개";
+        countBadge.textContent = posters.length > 0 ? `${posters.length}개 (PC ${cols}×${rows} 자동배치)` : "0개";
       }
 
       if (posters.length === 0) {
         listEl.innerHTML = `
           <div class="col-span-full p-8 rounded-xl border border-dashed border-white/15 text-center text-slate-400 text-sm">
-            등록된 고정 포스터가 없습니다. <strong>새 고정 포스터 추가</strong> 버튼으로 추가해 주세요.
+            등록된 고정 포스터가 없습니다. <strong>사진 바로 추가</strong> 버튼으로 휴대폰 갤러리에서 이미지를 올려보세요.
           </div>
         `;
         return;
       }
 
       listEl.innerHTML = posters.map((item, idx) => `
-        <div class="p-3 rounded-xl bg-slate-900/80 border border-white/10 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-sky-400">고정 #${idx + 1}</span>
-            <div class="flex items-center gap-1">
-              <button onclick="moveSubPoster(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-1 rounded bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="앞으로">
-                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
-              </button>
-              <button onclick="moveSubPoster(${idx}, 1)" ${idx === posters.length - 1 ? "disabled" : ""} class="p-1 rounded bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="뒤로">
-                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-              </button>
-              <button onclick="removeSubPoster(${idx})" class="p-1 rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 cursor-pointer" title="삭제">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-white/10 flex flex-row sm:flex-col gap-3 sm:gap-2.5 items-start sm:items-stretch">
+          <div class="w-24 sm:w-full shrink-0 flex flex-col gap-2">
+            <div class="hidden sm:flex items-center justify-between">
+              <span class="text-xs font-extrabold text-sky-400">고정 #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="moveSubPoster(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-1 rounded bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="앞으로">
+                  <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="moveSubPoster(${idx}, 1)" ${idx === posters.length - 1 ? "disabled" : ""} class="p-1 rounded bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="뒤로">
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="removeSubPoster(${idx})" class="p-1 rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 cursor-pointer" title="삭제">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
             </div>
+
+            <label
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleSubDrop(${idx}, event)"
+              class="relative w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10 transition-colors cursor-pointer block"
+              title="탭하거나 이미지를 드래그하여 교체할 수 있습니다"
+            >
+              <img src="${item.imageUrl}" alt="고정 포스터" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover pointer-events-none" />
+              <div class="sm:hidden absolute inset-x-0 bottom-0 bg-black/70 text-[10px] font-bold text-center text-white py-1">탭하여 교체</div>
+              <input type="file" accept="image/*" onchange="uploadSubPosterImage(${idx}, event)" class="hidden" />
+            </label>
           </div>
 
-          <div
-            ondragover="handleDragOver(event)"
-            ondragleave="handleDragLeave(event)"
-            ondrop="handleSubDrop(${idx}, event)"
-            class="w-full aspect-poster rounded-lg overflow-hidden bg-slate-950 border border-white/10 transition-colors"
-            title="이미지를 여기로 드래그하여 교체할 수 있습니다"
-          >
-            <img src="${item.imageUrl}" alt="고정 포스터" onerror="this.src='https://placehold.co/400x500/1e293b/94a3b8?text=NO+IMAGE'" class="w-full h-full object-cover pointer-events-none" />
-          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-2 w-full">
+            <div class="flex sm:hidden items-center justify-between">
+              <span class="text-xs font-extrabold text-sky-400">고정 #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="moveSubPoster(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-2 rounded-lg bg-white/5 active:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="앞으로">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button onclick="moveSubPoster(${idx}, 1)" ${idx === posters.length - 1 ? "disabled" : ""} class="p-2 rounded-lg bg-white/5 active:bg-white/15 disabled:opacity-30 text-slate-300 cursor-pointer" title="뒤로">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="removeSubPoster(${idx})" class="p-2 rounded-lg bg-rose-500/15 active:bg-rose-500/30 text-rose-400 cursor-pointer" title="삭제">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
 
-          <label class="w-full py-1.5 px-2 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-sky-300 text-[11px] font-bold text-center cursor-pointer transition-all flex items-center justify-center gap-1">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>이미지 업로드</span>
-            <input type="file" accept="image/*" onchange="uploadSubPosterImage(${idx}, event)" class="hidden" />
-          </label>
+            <label class="w-full py-2 sm:py-1.5 px-2.5 rounded-lg bg-sky-600/25 hover:bg-sky-600/35 border border-sky-500/40 text-sky-200 text-xs sm:text-[11px] font-bold text-center cursor-pointer transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>이미지 업로드</span>
+              <input type="file" accept="image/*" onchange="uploadSubPosterImage(${idx}, event)" class="hidden" />
+            </label>
 
-          <div class="space-y-1.5">
-            <input type="text" value="${escapeHtml(item.badge || "")}" oninput="updateSubPosterField(${idx}, 'badge', this.value)" placeholder="뱃지 (예: 공지)" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-white focus:outline-none focus:border-sky-500" />
-            <input type="text" value="${escapeHtml(item.title || "")}" oninput="updateSubPosterField(${idx}, 'title', this.value)" placeholder="포스터 제목" class="w-full px-2 py-1 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-white focus:outline-none focus:border-sky-500" />
+            <div class="space-y-1.5">
+              <input type="text" value="${escapeHtml(item.badge || "")}" oninput="updateSubPosterField(${idx}, 'badge', this.value)" placeholder="뱃지 (예: 공지)" class="w-full px-2.5 sm:px-2 py-2 sm:py-1 rounded-lg bg-slate-950 border border-white/10 text-base sm:text-[11px] text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" value="${escapeHtml(item.title || "")}" oninput="updateSubPosterField(${idx}, 'title', this.value)" placeholder="포스터 제목" class="w-full px-2.5 sm:px-2 py-2 sm:py-1 rounded-lg bg-slate-950 border border-white/10 text-base sm:text-[11px] text-white focus:outline-none focus:border-sky-500" />
+            </div>
           </div>
         </div>
       `).join("");
 
       safeCreateIcons();
+    }
+
+    // 모바일/PC 사진 여러 장 한꺼번에 고정 포스터로 추가
+    async function bulkUploadSubPosters(event) {
+      const files = Array.from(event.target.files || []).filter((f) => f.type.startsWith("image/"));
+      if (files.length === 0 || !draftState) return;
+      try {
+        showToast(`${files.length}장의 고정 포스터를 최적화 압축 중입니다...`, "info");
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const compressed = await compressImageFile(file, 480, 600, 0.72);
+          const cleanName = file.name.replace(/\.[^/.]+$/, "").slice(0, 24) || `포스터 ${draftState.subPosters.length + 1}`;
+          draftState.subPosters.push({
+            id: "s_" + Date.now() + "_" + i,
+            active: true,
+            badge: "안내",
+            title: cleanName,
+            imageUrl: compressed
+          });
+        }
+        renderSubPosterEditor();
+        showToast(`${files.length}장의 고정 포스터가 추가되었습니다. 하단 저장 버튼을 눌러 반영하세요.`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("일부 이미지를 처리하는 중 오류가 발생했습니다.", "error");
+      } finally {
+        event.target.value = "";
+      }
     }
 
     function addSubPosterItem() {
@@ -2094,6 +2255,7 @@
       clearPinImmediately,
       switchTab,
       addMainSlideItem,
+      bulkUploadMainSlides,
       updateMainSlideField,
       uploadMainSlideImage,
       handleDragOver,
@@ -2102,6 +2264,7 @@
       moveMainSlide,
       removeMainSlide,
       addSubPosterItem,
+      bulkUploadSubPosters,
       updateSubPosterField,
       uploadSubPosterImage,
       handleSubDrop,
@@ -2168,6 +2331,16 @@
       if (isAnyModalOpen()) return;
       if (e.target.closest(".poster-item-surface")) return;
       openEditModal();
+    });
+
+    // 화면 크기/회전 변경 시 고정 포스터 반응형 그리드 자동 재계산
+    let resizeDebounceTimer = null;
+    window.addEventListener("resize", () => {
+      if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
+      resizeDebounceTimer = setTimeout(() => {
+        renderSubPostersGrid();
+        safeCreateIcons();
+      }, 150);
     });
 
     // 토스트 메시지 출력
